@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import NewsList from '../../components/NewsList.astro';
+import Icon from '../../components/Icon.astro';
+import { getNews } from '../../lib/content';
+import { external } from '../../data/site';
+
+const news = await getNews();
+const years = [...new Set(news.map((n) => n.data.date.getFullYear()))].sort((a, b) => b - a);
+const categories = [...new Set(news.map((n) => n.data.category))];
+---
+<BaseLayout title="News" description="YouthMappers AGU の活動報告・発表・制作の記録。年度別アーカイブと Medium 記事へのリンク。">
+  <PageHero title="News" titleJa="活動報告" lede="いつ、何をしたかの記録です。古橋研究室の Medium に掲載した記事へのリンクも、ここにまとめていきます。">
+    <p class="medium"><a class="link" href={external.medium} rel="noopener">古橋研究室 Medium を見る<Icon name="arrow-up-right" /></a></p>
+  </PageHero>
+
+  <section class="section-tight theme-light">
+    <div class="wrap layout">
+      <aside class="side" aria-label="絞り込み">
+        <h2 class="t-small side-h">カテゴリ</h2>
+        <div class="filters" role="group" aria-label="カテゴリで絞り込む" data-filters>
+          <button type="button" aria-pressed="true" data-cat="">すべて</button>
+          {categories.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
+        </div>
+        <h2 class="t-small side-h">年</h2>
+        <ul class="years">{years.map((y) => <li><a href={`#y${y}`} class="t-num">{y}</a></li>)}</ul>
+      </aside>
+      <div>
+        {years.map((y) => (
+          <section class="year" id={`y${y}`} aria-labelledby={`y${y}-h`} data-year>
+            <h2 id={`y${y}-h`} class="t-h2 t-num yh">{y}</h2>
+            <NewsList items={news.filter((n) => n.data.date.getFullYear() === y)} />
+          </section>
+        ))}
+        <p class="t-small muted note">2023年以降の活動記録は現在整理中です。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .medium { margin-top: 0.5rem; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
+  .side { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; display: grid; gap: 0.875rem; }
+  .side-h { font-weight: 600; }
+  .side-h:not(:first-child) { margin-top: 1.25rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filters button { min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; transition: background-color 0.2s, color 0.2s; }
+  .filters button[aria-pressed='true'] { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
+  .years { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9375rem; }
+  .years a:hover { color: var(--accent); }
+  .year + .year { margin-top: 4rem; }
+  .yh { margin-bottom: 1rem; }
+  .note { margin-top: 3rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }
+</style>
+
+<script>
+  // Progressive enhancement: without JS every report stays visible.
+  const group = document.querySelector('[data-filters]');
+  group?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    if (!btn) return;
+    const cat = btn.dataset.cat!;
+    group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll<HTMLElement>('[data-news-item]').forEach((li) => (li.hidden = !!cat && li.dataset.cat !== cat));
+    document.querySelectorAll<HTMLElement>('[data-year]').forEach((s) => (s.hidden = !s.querySelector('[data-news-item]:not([hidden])')));
+  });
+</script>

@@ -1,0 +1,4 @@
+{
+  "_note": "Awards and recognitions. Add one object per award: { \"year\": \"2026\", \"title\": \"…\", \"organizer\": \"…\", \"href\": \"https://…\" (optional), \"source\": \"where this was confirmed\" }. An empty list shows a short note on About.",
+  "items": []
+}

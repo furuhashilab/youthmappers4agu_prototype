@@ -1,0 +1,64 @@
+[
+  {
+    "id": "sotm2020",
+    "year": "2020",
+    "kind": "ポスター",
+    "title": "YouthMappers AGU 2019–2020 Report",
+    "summary": "State of the Map 2020 で発表したポスター。MSF とのマッパソン、MapSwipe の和訳、Instagram Live での講習をまとめています。",
+    "credit": "Kuniharu Higano, Ayako Takahashi, Kahoru Sato, Mami Yahiro, Yutaka Kita, Suzuka Yoshida, Mina Muramatsu, Taichi Furuhashi",
+    "image": "sotm2020-poster",
+    "license": "CC BY 4.0（リポジトリの LICENSE.md）",
+    "links": [
+      { "label": "PDF を開く", "href": "documents/SotM2020poster_YouthMappersAGU.pdf", "internal": true },
+      { "label": "GitHub で見る", "href": "https://github.com/furuhashilab/youthmappers4agu/tree/master/docs/posters" }
+    ]
+  },
+  {
+    "id": "airpeak",
+    "year": "2022",
+    "kind": "3D モデル",
+    "title": "Sony Airpeak（課題テーマ）",
+    "summary": "ガチャガチャハッカソンで、48mm のカプセルに収まるよう Blender でモデリングしたドローン。",
+    "image": "airpeak",
+    "license": "CC BY 4.0 / ODbL 1.0",
+    "links": [
+      { "label": "STL を GitHub で見る", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/gacha/airpeak.stl" },
+      { "label": "Medium の成果報告", "href": "https://medium.com/furuhashilab/%E3%82%AC%E3%83%81%E3%83%A3%E3%82%AC%E3%83%81%E3%83%A3%E3%83%8F%E3%83%83%E3%82%AB%E3%82%BD%E3%83%B3-5-24-31-4dcd1750226c" }
+    ]
+  },
+  {
+    "id": "charm",
+    "year": "2022",
+    "kind": "3D モデル",
+    "title": "ロゴ型チャーム（自由テーマ）",
+    "summary": "YouthMappers AGU のロゴをかたどったアクセサリー。2つのパーツで構成されています。",
+    "image": "youth1",
+    "license": "CC BY 4.0 / ODbL 1.0",
+    "links": [
+      { "label": "youth1.stl", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/gacha/youth1.stl" },
+      { "label": "youth2.stl", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/gacha/youth2.stl" }
+    ]
+  },
+  {
+    "id": "unvt",
+    "year": "2021",
+    "kind": "マニュアル",
+    "title": "ベクトルタイル制作・ホスティング マニュアル",
+    "summary": "Tippecanoe と QGIS でデータをタイル化し、スタイルを付けて GitHub Pages で公開するまでを日英併記で解説しています。",
+    "license": "リポジトリの記載に従う",
+    "links": [
+      { "label": "GitHub で読む", "href": "https://github.com/furuhashilab/UNVT-Hackathon-Meetup-2022_YouthMappers_AGU" }
+    ]
+  },
+  {
+    "id": "mapswipe-ja",
+    "year": "2019–2020",
+    "kind": "翻訳",
+    "title": "MapSwipe ウェブサイト 日本語訳",
+    "summary": "「日本では英語を話せない人が多い。だから日本語のサイトが必要だ」という考えから翻訳しました。",
+    "license": "CC BY 4.0（リポジトリの LICENSE.md）",
+    "links": [
+      { "label": "和訳を読む", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Wmapswipeweb.md" }
+    ]
+  }
+]

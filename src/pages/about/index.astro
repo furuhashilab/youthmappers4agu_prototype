@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import members from '../../data/members.json';
+import history from '../../data/history.json';
+import awards from '../../data/awards.json';
+import { site, external } from '../../data/site';
+import { url } from '../../lib/url';
+import groupPhoto from '../../assets/photos/groupphoto-2019.jpg';
+
+const current = members.years.find((y) => y.current);
+const past = members.years.filter((y) => !y.current);
+type Award = { year: string; title: string; organizer?: string; href?: string };
+const awardItems = awards.items as Award[];
+---
+<BaseLayout title="About" description="YouthMappers AGU の概要、活動理念、設立の経緯、沿革、メンバー。">
+  <PageHero title="About" titleJa="団体について" lede="地図で社会の課題に向き合う、青山学院大学の学生コミュニティです。" />
+
+  <section class="section-tight theme-light" aria-labelledby="overview">
+    <div class="wrap two">
+      <div>
+        <h2 id="overview" class="t-h2">団体概要</h2>
+      </div>
+      <div class="prose">
+        <p class="t-lede">YouthMappers は、世界中の若いマッパーで構成された国際団体です。大学単位でチームをつくり、マッピングによる国際協力活動とその普及に取り組んでいます。</p>
+        <p>マッパソンと呼ばれる共同マッピングのイベントなどを通じて、国を越えて複数のチームが協力することもできます。私たち YouthMappers AGU は、日本の青山学院大学支部として {site.founded} から活動しています。</p>
+        <dl class="facts">
+          <div><dt class="t-small muted">名称</dt><dd>YouthMappers AGU（{site.nameJa}）</dd></div>
+          <div><dt class="t-small muted">活動開始</dt><dd>{site.founded}</dd></div>
+          <div><dt class="t-small muted">拠点</dt><dd>青山学院大学</dd></div>
+          <div><dt class="t-small muted">所属ネットワーク</dt><dd><a class="link" href={external.youthmappers} rel="noopener">YouthMappers<Icon name="arrow-up-right" /></a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <figure class="photo theme-light">
+    <div class="wrap">
+      <Image src={groupPhoto} alt="ドローンを手にポーズをとる YouthMappers AGU のメンバー9人。高層階の窓際で撮影。" widths={[640, 1024, 1280]} sizes="(max-width: 1280px) 100vw, 1216px" loading="lazy" />
+      <figcaption class="t-small muted">2019年の集合写真</figcaption>
+    </div>
+  </figure>
+
+  <section class="section-tight theme-light" aria-labelledby="mission">
+    <div class="wrap two">
+      <h2 id="mission" class="t-h2">活動理念</h2>
+      <div class="prose">
+        <p class="t-lede">世の中に役立つ地図をつくることで、世の中をよりよくする。そして、地図をつくることの大切さを広めていく。</p>
+        <p class="muted t-small">2022年度の活動目的より</p>
+        <p>活動は YouthMappers の倫理規定にもとづいています。人々に価値を置き、コミュニティをつくり、質を高め、データを公開し、プライバシーと安全を守り、互いの品位を尊重することを指針としています。</p>
+        <a class="link" href="https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Wcodeof.md" rel="noopener">倫理規定（和訳）を読む<Icon name="arrow-up-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight theme-mist" aria-labelledby="history">
+    <div class="wrap two">
+      <div>
+        <h2 id="history" class="t-h2">設立経緯と沿革</h2>
+        <p class="muted lead-side">{site.founded}、YouthMappers の日本の大学支部として活動を始めました。</p>
+      </div>
+      <ol class="timeline rule-list">
+        {history.items.map((h) => (
+          <li><span class="t-small t-num when">{h.date}</span><span>{h.title}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-tight theme-light" aria-labelledby="members">
+    <div class="wrap two">
+      <h2 id="members" class="t-h2">メンバー</h2>
+      <div>
+        <h3 class="t-h3 sub">現役メンバー</h3>
+        {current ? (
+          <ul class="people">{current.members.map((m) => <li><span class="pname">{m.name}</span><span class="t-small muted">{m.affiliation}</span></li>)}</ul>
+        ) : (
+          <p class="empty muted">今年度のメンバー情報は更新の準備中です。</p>
+        )}
+        {past.map((y) => (
+          <>
+            <h3 class="t-h3 sub">歴代メンバー（{y.label}）</h3>
+            <ul class="people">{y.members.map((m) => <li><span class="pname" lang="en">{m.name}</span><span class="t-small muted">{m.affiliation}</span></li>)}</ul>
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight theme-light awards-sec" aria-labelledby="awards">
+    <div class="wrap two">
+      <h2 id="awards" class="t-h2">受賞歴</h2>
+      <div>
+        {awardItems.length ? (
+          <ul class="rule-list timeline">{awardItems.map((a) => <li><span class="t-small t-num when">{a.year}</span><span>{a.href ? <a class="link" href={a.href}>{a.title}</a> : a.title}{a.organizer && <span class="muted">（{a.organizer}）</span>}</span></li>)}</ul>
+        ) : (
+          <p class="empty muted">掲載できる受賞記録を確認しています。</p>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .prose { display: grid; gap: 1.25rem; justify-items: start; max-width: 40rem; }
+  .facts { width: 100%; margin-top: 1rem; display: grid; }
+  .facts > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 0.875rem; border-top: 1px solid var(--line); }
+  .facts > div:last-child { border-bottom: 1px solid var(--line); }
+  .facts dd { font-weight: 500; }
+  .photo { padding-bottom: 1rem; }
+  .photo :global(img) { width: 100%; height: auto; max-height: 44rem; object-fit: cover; border-radius: 16px; }
+  .photo figcaption { margin-top: 0.75rem; }
+  .lead-side { margin-top: 1.25rem; max-width: 24em; }
+  .timeline > li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 1.125rem; }
+  .when { color: var(--muted); padding-top: 0.15em; }
+  .sub { margin-bottom: 1rem; }
+  .sub:not(:first-child) { margin-top: 2.75rem; }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); border-top: 1px solid var(--line); }
+  .people li { display: grid; padding: 0.875rem 0; border-bottom: 1px solid var(--line); }
+  .pname { font-weight: 500; }
+  .empty { padding: 1.25rem 0; border-block: 1px solid var(--line); }
+  .awards-sec { padding-top: 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .facts > div, .timeline > li { grid-template-columns: 1fr; gap: 0.125rem; } }
+</style>

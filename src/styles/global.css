@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/noto-sans-jp/400.css';
+@import '@fontsource/noto-sans-jp/500.css';
+@import '@fontsource/noto-sans-jp/700.css';
+
+/* ── Design tokens ─────────────────────────────────────────────
+   Edit colours/type here only. Tailwind utilities (bg-ink, text-slate …)
+   are generated from the same tokens via @theme. */
+@theme {
+  --color-ink: #08090b;        /* main dark */
+  --color-ink-raised: #111317; /* panels on dark */
+  --color-paper: #ffffff;
+  --color-mist: #f5f5f7;       /* light grey sections */
+  --color-slate: #86868b;      /* secondary text on dark / large text */
+  --color-slate-strong: #6e6e73; /* secondary text on light (AA 4.9:1) */
+  --color-green: #007a53;      /* accent on light (AA 5.6:1) */
+  --color-green-bright: #3cc48f; /* accent on dark */
+  --color-pin: #f26b2a;        /* location pin only (base marker), from the AGU logo */
+
+  --font-sans: 'Inter Variable', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', sans-serif;
+}
+
+:root {
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --max: 76rem;
+  --header-h: 3.5rem;
+  --line-light: rgb(8 9 11 / 0.1);
+  --line-dark: rgb(255 255 255 / 0.1);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  color-scheme: light;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: 'palt' 1; /* tighter Japanese punctuation */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  background: var(--color-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.8;
+}
+
+/* ── Type scale ───────────────────────────────────────────── */
+.t-display {
+  font-size: clamp(2.75rem, 1.2rem + 6.4vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+.t-h2 {
+  font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.038em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.t-h3 {
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.t-lede {
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  line-height: 1.75;
+  max-width: 36em;
+}
+.t-small { font-size: 0.875rem; line-height: 1.6; }
+.t-num { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.jp-sub { font-weight: 500; letter-spacing: 0.02em; }
+
+/* ── Layout ───────────────────────────────────────────────── */
+.wrap { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(5rem, 3rem + 8vw, 10rem); }
+.section-tight { padding-block: clamp(3.5rem, 2rem + 5vw, 6rem); }
+
+.theme-dark { background: var(--color-ink); color: #f5f5f7; --line: var(--line-dark); --muted: var(--color-slate); --accent: var(--color-green-bright); color-scheme: dark; }
+.theme-light { background: var(--color-paper); color: var(--color-ink); --line: var(--line-light); --muted: var(--color-slate-strong); --accent: var(--color-green); }
+.theme-mist { background: var(--color-mist); color: var(--color-ink); --line: var(--line-light); --muted: var(--color-slate-strong); --accent: var(--color-green); }
+.muted { color: var(--muted); }
+
+/* ── Links & buttons ──────────────────────────────────────── */
+a { color: inherit; text-decoration: none; }
+.link {
+  color: var(--accent);
+  font-weight: 500;
+  display: inline-flex; align-items: center; gap: 0.3em;
+  text-underline-offset: 0.2em;
+}
+.link:hover { text-decoration: underline; }
+.link svg { width: 1em; height: 1em; transition: transform 0.2s var(--ease); }
+.link:hover svg { transform: translate(2px, -2px); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.875rem; padding: 0 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9375rem; font-weight: 550; letter-spacing: -0.005em;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.btn svg { width: 1rem; height: 1rem; }
+.btn-primary { background: #fff; color: var(--color-ink); }
+.btn-primary:hover { background: #e8e8ed; }
+.theme-light .btn-primary, .theme-mist .btn-primary { background: var(--color-ink); color: #fff; }
+.theme-light .btn-primary:hover, .theme-mist .btn-primary:hover { background: #2a2c31; }
+.btn-ghost { border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 28%, transparent); }
+.btn-ghost:hover { border-color: currentColor; }
+
+/* ── Focus ────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent, var(--color-green-bright)); outline-offset: 3px; border-radius: 4px; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: #fff; color: var(--color-ink); padding: 0.75rem 1rem; border-radius: 8px; }
+.skip-link:focus { top: 1rem; }
+
+/* ── Rules (Vercel-style hairlines) ───────────────────────── */
+.rule-list > * { border-top: 1px solid var(--line); }
+.rule-list > *:last-child { border-bottom: 1px solid var(--line); }
+
+/* ── Motion ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

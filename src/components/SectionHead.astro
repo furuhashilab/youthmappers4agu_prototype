@@ -1,0 +1,15 @@
+---
+interface Props { title: string; lede?: string; id?: string; level?: 'h1' | 'h2'; align?: 'start' | 'split' }
+const { title, lede, id, level = 'h2', align = 'start' } = Astro.props;
+const H = level;
+---
+<div class:list={['head', align]}>
+  <H id={id} class="t-h2">{title}</H>
+  {lede && <p class="t-lede muted">{lede}</p>}
+  <slot />
+</div>
+<style>
+  .head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); max-width: 48rem; }
+  .split { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 1.25rem 3rem; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+</style>

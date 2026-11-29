@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactPaths from '../../components/ContactPaths.astro';
+import Icon from '../../components/Icon.astro';
+import { social, email, external } from '../../data/site';
+---
+<BaseLayout title="Contact" description="活動への参加方法、外部団体との連携、公式 SNS と関連ウェブサイト。">
+  <PageHero title="Contact" titleJa="参加・お問い合わせ" lede="一緒に地図をつくる仲間と、協働してくださる団体を探しています。" />
+
+  <section class="section-tight theme-dark" aria-label="連絡の入口">
+    <div class="wrap"><ContactPaths headingLevel="h2" /></div>
+  </section>
+
+  <section class="section-tight theme-light" id="sns" aria-labelledby="sns-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="sns-h" class="t-h2">公式 SNS</h2>
+        <p class="muted side">参加や連携のご相談は、各アカウントのメッセージ機能でお送りください。</p>
+      </div>
+      <ul class="rule-list accounts">
+        {email && <li><a href={`mailto:${email}`} class="acct"><span class="a-label">メール</span><span class="a-handle muted">{email}</span><Icon name="arrow-up-right" /></a></li>}
+        {social.map((s) => (
+          <li><a href={s.href} class="acct" rel="noopener"><span class="a-label">{s.label}</span><span class="a-handle muted" lang="en">{s.handle}</span><Icon name="arrow-up-right" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight theme-mist" aria-labelledby="links-h">
+    <div class="wrap two">
+      <h2 id="links-h" class="t-h2">関連ウェブサイト</h2>
+      <ul class="rule-list accounts">
+        <li><a class="acct" href={external.youthmappers} rel="noopener"><span class="a-label">YouthMappers</span><span class="a-handle muted">本部ウェブサイト</span><Icon name="arrow-up-right" /></a></li>
+        <li><a class="acct" href={external.osm} rel="noopener"><span class="a-label">OpenStreetMap</span><span class="a-handle muted">誰でも編集できる世界地図</span><Icon name="arrow-up-right" /></a></li>
+        <li><a class="acct" href={external.agu} rel="noopener"><span class="a-label">青山学院大学</span><span class="a-handle muted">大学公式サイト</span><Icon name="arrow-up-right" /></a></li>
+        <li><a class="acct" href={external.medium} rel="noopener"><span class="a-label">古橋研究室 Medium</span><span class="a-handle muted">活動報告の記事</span><Icon name="arrow-up-right" /></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight theme-light" aria-labelledby="site-h">
+    <div class="wrap two">
+      <h2 id="site-h" class="t-h3">このサイトについて</h2>
+      <div class="prose">
+        <p class="muted">表示の不具合やリンク切れ、サイトへの改善提案は GitHub Issues で受け付けています。活動への参加や連携のご相談は、上の公式 SNS をご利用ください。</p>
+        <p><a class="link" href={external.siteIssues} rel="noopener">サイトの不具合を報告する<Icon name="arrow-up-right" /></a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .side { margin-top: 1.25rem; max-width: 24em; }
+  .prose { display: grid; gap: 1rem; max-width: 40rem; }
+  .acct { display: grid; grid-template-columns: 11rem 1fr auto; gap: 1rem; align-items: center; padding-block: 1.25rem; transition: color 0.2s; }
+  .acct:hover .a-label { color: var(--accent); }
+  .a-label { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; transition: color 0.2s; }
+  .acct :global(svg) { width: 1rem; height: 1rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .acct { grid-template-columns: 1fr auto; } .a-handle { grid-row: 2; } }
+</style>

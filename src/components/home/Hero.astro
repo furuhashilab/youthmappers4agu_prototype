@@ -1,0 +1,173 @@
+---
+import Icon from '../Icon.astro';
+import { site } from '../../data/site';
+import { url } from '../../lib/url';
+import { globeSvg } from '../../lib/globe-svg';
+import { places } from '../../lib/places';
+
+const g = globeSvg(800, [-66, -14]);
+const placeData = places;
+---
+<section class="hero theme-dark" aria-labelledby="hero-title">
+  <div class="globe" aria-hidden="true">
+    <svg class="globe-svg" viewBox={`0 0 ${g.size} ${g.size}`} data-globe-fallback>
+      <defs>
+        <radialGradient id="g-shade" cx="38%" cy="32%" r="75%">
+          <stop offset="0%" stop-color="#1b1e24" />
+          <stop offset="100%" stop-color="#0b0c0f" />
+        </radialGradient>
+      </defs>
+      <path d={g.sphere} fill="url(#g-shade)" />
+      <path d={g.graticule} fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" />
+      <path d={g.land} fill="#1c1f25" stroke="rgba(255,255,255,0.14)" stroke-width="0.6" />
+      <path d={g.active} fill="rgba(60,196,143,0.32)" stroke="#3cc48f" stroke-width="1" />
+      {g.arcs.map((d) => <path d={d} fill="none" stroke="#3cc48f" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round" />)}
+      {g.dots.map((d) => d.kind === 'base'
+        ? <g><circle cx={d.x} cy={d.y} r="13" fill="#f26b2a" fill-opacity="0.2" /><circle cx={d.x} cy={d.y} r="5.5" fill="#f26b2a" stroke="#fff" stroke-width="1.5" /></g>
+        : <g><circle cx={d.x} cy={d.y} r="11" fill="#3cc48f" fill-opacity="0.18" /><circle cx={d.x} cy={d.y} r="4.5" fill="#3cc48f" stroke="#08090b" stroke-width="1.5" /></g>)}
+    </svg>
+    <div class="globe-map" data-globe data-places={JSON.stringify(placeData)} data-countries={url('geojson/countries-110m.geojson')}></div>
+  </div>
+
+  <div class="wrap content">
+    <p class="org"><span class="org-en">{site.name}</span><span class="org-ja jp-sub">{site.nameJa}</span></p>
+    <h1 id="hero-title" class="t-display title">
+      <span class="line"><span>Map the world.</span></span>
+      <span class="line"><span>Shape the future.</span></span>
+    </h1>
+    <p class="sub jp-sub">地図で、世界の可能性を広げる。</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href={url('activities/')}>活動を見る</a>
+      <a class="btn btn-ghost" href={url('contact/')}>参加・連携について</a>
+    </div>
+  </div>
+
+  <div class="wrap foot">
+    <p class="coord t-small t-num">
+      <span class="pin" aria-hidden="true"></span>
+      {site.base.lat.toFixed(4)}° N, {site.base.lng.toFixed(4)}° E
+      <span class="muted">{site.base.label}</span>
+    </p>
+    <p class="legend t-small muted">
+      <span class="sw sw-green" aria-hidden="true"></span>マッピングに参加した地域
+      <a class="legend-link" href={url('impact/')}>地図で見る</a>
+    </p>
+    <button class="motion-btn t-small" type="button" data-globe-toggle hidden aria-pressed="false">
+      <Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" />
+      <span data-globe-toggle-label>回転を停止</span>
+    </button>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: max(40rem, 100svh); display: grid; grid-template-rows: 1fr auto; overflow: hidden; isolation: isolate; padding-top: var(--header-h); }
+  .content { align-self: center; position: relative; z-index: 2; padding-block: 4rem 2rem; pointer-events: none; }
+  .content a { pointer-events: auto; }
+  .org { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; margin-bottom: 1.75rem; font-size: 0.9375rem; }
+  .org-en { font-weight: 600; letter-spacing: -0.01em; }
+  .org-ja { color: var(--color-slate); font-size: 0.875rem; }
+  .title { max-width: 9.5em; }
+  .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .line > span { display: block; }
+  .sub { margin-top: 1.5rem; font-size: clamp(1.125rem, 0.95rem + 0.7vw, 1.5rem); color: rgb(245 245 247 / 0.82); }
+  .ctas { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  /* Globe: anchored right, bleeding past the bottom edge like a horizon. */
+  .globe { position: absolute; z-index: 1; width: min(48rem, 56vw); aspect-ratio: 1; right: max(-6rem, -5vw); top: 50%; transform: translateY(-52%); }
+  .globe-svg, .globe-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .globe-map { opacity: 0; transition: opacity 1.2s var(--ease); }
+  .globe.is-live .globe-map { opacity: 1; }
+  .globe.is-live .globe-svg { opacity: 0; transition: opacity 1.2s var(--ease); }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgb(8 9 11 / 0.85) 0%, rgb(8 9 11 / 0.4) 34%, transparent 52%); }
+
+  .foot { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; padding-block: 1.25rem 1.75rem; }
+  .foot::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--line-dark); }
+  .coord { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; }
+  .coord .muted { margin-left: 0.25rem; }
+  .pin { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-pin); box-shadow: 0 0 0 4px rgb(242 107 42 / 0.2); }
+  .legend { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .sw { width: 0.625rem; height: 0.625rem; border-radius: 2px; }
+  .sw-green { background: rgb(60 196 143 / 0.45); outline: 1px solid var(--color-green-bright); }
+  .legend-link { margin-left: 0.5rem; color: #f5f5f7; text-decoration: underline; text-underline-offset: 0.2em; }
+  .motion-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line-dark); border-radius: 999px; color: rgb(245 245 247 / 0.8); }
+  .motion-btn:hover { color: #fff; border-color: rgb(255 255 255 / 0.3); }
+  .motion-btn :global(svg) { width: 0.875rem; height: 0.875rem; }
+  .motion-btn :global(.i-play) { display: none; }
+  .motion-btn[aria-pressed='true'] :global(.i-play) { display: block; }
+  .motion-btn[aria-pressed='true'] :global(.i-pause) { display: none; }
+
+  /* One orchestrated load moment: headline lines rise, globe settles in. */
+  @media (prefers-reduced-motion: no-preference) {
+    .line > span { animation: rise 1s var(--ease) both; }
+    .line:nth-child(2) > span { animation-delay: 0.12s; }
+    .org, .sub, .ctas { animation: fade 1s var(--ease) 0.35s both; }
+    .globe { animation: settle 1.6s var(--ease) both; }
+  }
+  @keyframes rise { from { transform: translateY(105%); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes settle { from { opacity: 0; transform: translateY(-48%) scale(0.96); } }
+
+  @media (max-width: 860px) {
+    .hero { min-height: auto; }
+    .content { padding-block: 3rem 0; align-self: start; }
+    .globe { position: relative; width: 125vw; right: auto; top: auto; transform: none; margin: -2rem 0 -32vw -12vw; grid-row: 2; animation-name: fade !important; }
+    .hero { grid-template-rows: auto auto auto; }
+    .foot { grid-row: 3; }
+    .hero::after { background: linear-gradient(180deg, rgb(8 9 11 / 0.9) 0%, transparent 40%); }
+    .motion-btn { margin-left: 0; }
+  }
+</style>
+
+<script>
+  import { buildStyle, webglAvailable, type Place } from '../../scripts/map-style';
+  import { loadMapLibre } from '../../scripts/maplibre';
+
+  const el = document.querySelector<HTMLElement>('[data-globe]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-globe-toggle]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  async function init() {
+    if (!el || !webglAvailable()) return; // keep the static SVG
+    const { Map } = await loadMapLibre();
+    const places = JSON.parse(el.dataset.places!) as Place[];
+    const map = new Map({
+      container: el,
+      style: buildStyle({ countriesUrl: el.dataset.countries!, places, globe: true }),
+      center: [66, 14], // keep in sync with globeSvg() rotate above
+      zoom: 1.05,
+      interactive: false, // decorative; never traps page scroll or touch
+      attributionControl: false,
+      fadeDuration: 0,
+    });
+    // Fit the globe to its square container.
+    // Globe diameter ≈ 512·2^z / π px, so pick z that makes it fill the square container.
+    const fit = () => { const w = el.clientWidth; map.setZoom(Math.log2((w * 0.985 * Math.PI) / 512)); };
+    map.on('load', () => { fit(); el.parentElement!.classList.add('is-live'); start(); });
+    new ResizeObserver(fit).observe(el);
+
+    let running = false, last = 0, raf = 0, userPaused = false, visible = true;
+    const step = (t: number) => {
+      if (last) { const c = map.getCenter(); map.setCenter([c.lng - (t - last) * 0.0015, c.lat]); /* ≈1.5°/s, west→east like the real Earth */ }
+      last = t; raf = requestAnimationFrame(step);
+    };
+    function start() { if (running || userPaused || reduce.matches || !visible || document.hidden) return; running = true; last = 0; raf = requestAnimationFrame(step); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    if (btn && !reduce.matches) {
+      btn.hidden = false;
+      const label = btn.querySelector('[data-globe-toggle-label]')!;
+      btn.addEventListener('click', () => {
+        userPaused = !userPaused;
+        btn.setAttribute('aria-pressed', String(userPaused));
+        label.textContent = userPaused ? '回転を再開' : '回転を停止';
+        userPaused ? stop() : start();
+      });
+    }
+    reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(el);
+  }
+
+  const kick = () => init().catch(() => {});
+  'requestIdleCallback' in window ? requestIdleCallback(kick, { timeout: 1500 }) : setTimeout(kick, 300);
+</script>

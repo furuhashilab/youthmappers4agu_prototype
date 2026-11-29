@@ -1,0 +1,47 @@
+---
+// Three entry points. Join / partnership go through the official SNS accounts in src/data/site.ts.
+import { social, email, external } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { headingLevel?: 'h3' | 'h2' }
+const { headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const contacts = social.filter((s) => s.contact);
+---
+<div class="paths">
+  <section class="path">
+    <H class="t-h3">参加したい学生の方へ</H>
+    <p class="muted">YouthMappers の仕組みと参加の流れは、メンバーが翻訳した資料で読めます。青山学院大学の学生の方は、公式 SNS のメッセージでご連絡ください。</p>
+    <ul class="links">
+      <li><a class="link" href="https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Whowto.md" rel="noopener">参加方法を読む（和訳）<Icon name="arrow-up-right" /></a></li>
+      {contacts.slice(0, 2).map((s) => <li><a class="link" href={s.href} rel="noopener">{s.label} {s.handle}<Icon name="arrow-up-right" /></a></li>)}
+    </ul>
+  </section>
+  <section class="path">
+    <H class="t-h3">連携をご検討の団体の方へ</H>
+    <p class="muted">大学・研究機関・NPO・企業・行政の方からのご相談は、公式 SNS のメッセージで受け付けています。</p>
+    <ul class="links">
+      {email && <li><a class="link" href={`mailto:${email}`}>{email}<Icon name="arrow-up-right" /></a></li>}
+      {contacts.map((s) => <li><a class="link" href={s.href} rel="noopener">{s.label} {s.handle}<Icon name="arrow-up-right" /></a></li>)}
+    </ul>
+  </section>
+  <section class="path">
+    <H class="t-h3">活動を追う</H>
+    <p class="muted">活動報告は古橋研究室の Medium にも掲載しています。資料と制作物は GitHub で公開しています。</p>
+    <ul class="links">
+      <li><a class="link" href={external.medium} rel="noopener">Medium<Icon name="arrow-up-right" /></a></li>
+      <li><a class="link" href={external.repo} rel="noopener">GitHub<Icon name="arrow-up-right" /></a></li>
+    </ul>
+  </section>
+</div>
+<style>
+  .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .path { display: flex; flex-direction: column; gap: 1rem; padding: 2rem 2rem 0 0; }
+  .path + .path { padding-left: 2rem; border-left: 1px solid var(--line); }
+  .path p { font-size: 0.9375rem; line-height: 1.75; }
+  .links { display: grid; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; font-size: 0.9375rem; }
+  @media (max-width: 860px) {
+    .paths { grid-template-columns: 1fr; }
+    .path, .path + .path { padding: 2rem 0; border-left: 0; }
+    .path + .path { border-top: 1px solid var(--line); }
+  }
+</style>

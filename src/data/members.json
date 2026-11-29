@@ -1,0 +1,22 @@
+{
+  "_note": "Only people who are already listed publicly. Add a new year as a new object at the top of `years`. Set `current` on the active year.",
+  "years": [
+    {
+      "year": "2022",
+      "label": "2022年度",
+      "current": false,
+      "source": "現行サイト About us（2022年度メンバー）",
+      "members": [
+        { "name": "Ibuki Shibayama", "affiliation": "地球社会共生学部 4年" },
+        { "name": "Ayako Takahashi", "affiliation": "地球社会共生学部 4年" },
+        { "name": "Sota Suzuki", "affiliation": "地球社会共生学部 4年" },
+        { "name": "Natsumi Haga", "affiliation": "地球社会共生学部 4年" },
+        { "name": "Kohki Kikuchi", "affiliation": "地球社会共生学部" },
+        { "name": "Motoya Kawano", "affiliation": "地球社会共生学部 3年" },
+        { "name": "Naoya Uematsu", "affiliation": "地球社会共生学部 3年" },
+        { "name": "Wataru Yoshida", "affiliation": "地球社会共生学部 3年" },
+        { "name": "Mami Kotani", "affiliation": "文学部" }
+      ]
+    }
+  ]
+}

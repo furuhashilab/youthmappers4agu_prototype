@@ -1,0 +1,112 @@
+{
+  "_note": "Public documents. `group` must match one of `groups[].id`. Each link needs a `label` and `href`; `lang` is 'ja' or 'en'.",
+  "groups": [
+    { "id": "translation", "title": "YouthMappers 資料の和訳", "summary": "本部の英語資料を、日本の学生が読めるようにメンバーが翻訳したものです。" },
+    { "id": "youthmappers", "title": "YouthMappers 公式資料", "summary": "参加規約やロゴの利用規定など、本部が公開している原典です。" },
+    { "id": "osm", "title": "OpenStreetMap を始める", "summary": "誰でも編集できる世界地図、OpenStreetMap の入口です。" },
+    { "id": "learning", "title": "学習教材・技術資料", "summary": "メンバーが制作した、地理空間技術のマニュアルです。" }
+  ],
+  "items": [
+    {
+      "group": "translation",
+      "title": "YouthMappers 倫理規定",
+      "titleEn": "YouthMappers Code of Ethics",
+      "links": [
+        { "label": "和訳", "lang": "ja", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Wcodeof.md" },
+        { "label": "原文 PDF", "lang": "en", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/YouthMappers%20Code%20of%20Ethics.pdf" }
+      ]
+    },
+    {
+      "group": "translation",
+      "title": "ユースマッパーズへの参加方法",
+      "titleEn": "How to join YouthMappers",
+      "links": [
+        { "label": "和訳", "lang": "ja", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Whowto.md" },
+        { "label": "原文", "lang": "en", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/How%20to%20join%20YouthMappers.md" }
+      ]
+    },
+    {
+      "group": "translation",
+      "title": "ユースマッパーズプログラムへの申し込み手順",
+      "titleEn": "A step-by-step guide: How to Apply for YouthMappers Programs",
+      "links": [
+        { "label": "和訳", "lang": "ja", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Wastepby.md" },
+        { "label": "原文 PDF", "lang": "en", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/A%20Step-by-Step%20Guide_%20How%20to%20Apply%20for%20YouthMappers%20Programs.pdf" }
+      ]
+    },
+    {
+      "group": "translation",
+      "title": "MapSwipe 公式ウェブサイト",
+      "titleEn": "MapSwipe website",
+      "links": [
+        { "label": "和訳", "lang": "ja", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Wmapswipeweb.md" },
+        { "label": "原文テキスト", "lang": "en", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/mapswipeweb.md" },
+        { "label": "mapswipe.org", "lang": "en", "href": "https://mapswipe.org/" }
+      ]
+    },
+    {
+      "group": "youthmappers",
+      "title": "YouthMappers 参加規約（2018年改訂）",
+      "titleEn": "Terms of Participation, 2018 update",
+      "links": [
+        { "label": "PDF", "lang": "en", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/2018UPDATE_TERMSPARTICIPATIONYouthMappers.docx.pdf" }
+      ]
+    },
+    {
+      "group": "youthmappers",
+      "title": "YouthMappers ロゴ利用規定",
+      "titleEn": "Logo Use Policy",
+      "links": [
+        { "label": "Word 文書", "lang": "en", "href": "https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/LogoUsePolicyYouthMappers.docx" }
+      ]
+    },
+    {
+      "group": "youthmappers",
+      "title": "YouthMappers Resource Library",
+      "titleEn": "Resource Library (YouthMappers Wiki)",
+      "links": [
+        { "label": "Google Sites", "lang": "en", "href": "https://sites.google.com/view/youthmapperswiki/home" }
+      ]
+    },
+    {
+      "group": "youthmappers",
+      "title": "YouthMappers 公式ウェブサイト",
+      "titleEn": "youthmappers.org",
+      "links": [
+        { "label": "youthmappers.org", "lang": "en", "href": "https://www.youthmappers.org/" }
+      ]
+    },
+    {
+      "group": "osm",
+      "title": "OpenStreetMap",
+      "titleEn": "The free, editable map of the world",
+      "links": [
+        { "label": "openstreetmap.org", "lang": "ja", "href": "https://www.openstreetmap.org/" }
+      ]
+    },
+    {
+      "group": "osm",
+      "title": "LearnOSM — マッピングの手引き",
+      "titleEn": "Step-by-step guides to OpenStreetMap",
+      "links": [
+        { "label": "日本語版", "lang": "ja", "href": "https://learnosm.org/ja/" }
+      ]
+    },
+    {
+      "group": "osm",
+      "title": "HOT Tasking Manager",
+      "titleEn": "Humanitarian OpenStreetMap Team",
+      "links": [
+        { "label": "tasks.hotosm.org", "lang": "en", "href": "https://tasks.hotosm.org/" }
+      ]
+    },
+    {
+      "group": "learning",
+      "title": "ベクトルタイル制作・ホスティング マニュアル",
+      "titleEn": "UNVT Hackathon Meetup 2022 — Produce / Style / Host",
+      "links": [
+        { "label": "GitHub", "lang": "ja", "href": "https://github.com/furuhashilab/UNVT-Hackathon-Meetup-2022_YouthMappers_AGU" }
+      ]
+    }
+  ]
+}

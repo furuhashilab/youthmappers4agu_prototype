@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+<BaseLayout title="ページが見つかりません">
+  <section class="theme-dark nf">
+    <div class="wrap">
+      <p class="t-small muted t-num">404</p>
+      <h1 class="t-h2">このページは地図に載っていません。</h1>
+      <p class="muted">URL が変わったか、ページが移動した可能性があります。</p>
+      <a class="btn btn-primary" href={url()}>ホームへ戻る</a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { min-height: 70vh; display: grid; align-items: center; padding-block: 6rem; }
+  .nf .wrap { display: grid; gap: 1.25rem; justify-items: start; }
+</style>

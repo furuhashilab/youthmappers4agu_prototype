@@ -1,0 +1,14 @@
+---
+// Inline Lucide icon (ISC). Usage: <Icon name="arrow-up-right" />
+const icons = import.meta.glob<string>('/node_modules/lucide-static/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+interface Props { name: string; class?: string; label?: string }
+const { name, class: cls = '', label } = Astro.props;
+const raw = icons[`/node_modules/lucide-static/icons/${name}.svg`];
+if (!raw) throw new Error(`Unknown icon: ${name}`);
+const svg = raw
+  .replace(/<!--.*?-->/s, '')
+  .replace('<svg', `<svg ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'} class="${cls}"`)
+  .replace(/class="lucide[^"]*"/, '')
+  .replace(/\s+width="24"\s+height="24"/, '');
+---
+<Fragment set:html={svg} />

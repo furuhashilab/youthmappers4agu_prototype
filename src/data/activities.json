@@ -1,0 +1,82 @@
+[
+  {
+    "id": "humanitarian",
+    "order": 1,
+    "title": "人道支援・災害支援マッピング",
+    "titleEn": "Humanitarian Mapping",
+    "summary": "衛星画像から建物や道路を OpenStreetMap に描き込み、現地で支援にあたる団体が使える地図をつくります。",
+    "points": [
+      "中央アフリカ共和国での建物マッピング（国境なき医師団とのマッパソン）"
+    ],
+    "places": [
+      "car"
+    ],
+    "home": true
+  },
+  {
+    "id": "mapathon",
+    "order": 2,
+    "title": "マッパソン",
+    "titleEn": "Mapathons",
+    "summary": "大勢で同じ地域を一斉にマッピングするイベントです。国境なき医師団（MSF）とのマッパソンでは、参加した東京チームが最終7位になりました。",
+    "points": [
+      "Mapathon with MSF（2019–2020）"
+    ],
+    "places": [
+      "car"
+    ],
+    "home": false
+  },
+  {
+    "id": "exchange",
+    "order": 3,
+    "title": "国際交流",
+    "titleEn": "Global Exchange",
+    "summary": "YouthMappers は世界の大学支部をつなぐネットワークです。2020年には OpenStreetMap の国際会議 State of the Map で活動を報告しました。",
+    "points": [
+      "State of the Map 2020 でのポスター発表",
+      "YouthMappers 本部資料の共有"
+    ],
+    "places": [],
+    "home": true
+  },
+  {
+    "id": "translation",
+    "order": 4,
+    "title": "翻訳活動",
+    "titleEn": "Translation",
+    "summary": "英語の資料を日本語に訳し、日本の学生が参加しやすくしています。倫理規定、参加方法、応募手順、MapSwipe のウェブサイトを翻訳しました。",
+    "points": [
+      "YouthMappers 倫理規定",
+      "参加方法・プログラム応募手順",
+      "MapSwipe ウェブサイト"
+    ],
+    "places": [],
+    "home": false
+  },
+  {
+    "id": "education",
+    "order": 5,
+    "title": "教育活動",
+    "titleEn": "Education",
+    "summary": "地図に関心がなかった人にも届くよう、Instagram Live でマッピングと検証（バリデーション）の方法を配信しました。",
+    "points": [
+      "Instagram Live でのマッピング講習"
+    ],
+    "places": [],
+    "home": true
+  },
+  {
+    "id": "geotech",
+    "order": 6,
+    "title": "地理空間技術を活用した活動",
+    "titleEn": "Open Projects",
+    "summary": "ベクトルタイルの制作マニュアルや、Blender による 3D モデルなど、つくったものはオープンライセンスで公開しています。",
+    "points": [
+      "UNVT Hackathon Meetup 2022 向けマニュアル",
+      "ガチャガチャハッカソン 2022"
+    ],
+    "places": [],
+    "home": false
+  }
+]

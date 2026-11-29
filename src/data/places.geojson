@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "_note": "Single source for the Hero globe, the Impact map and its text list. Only features with status \"verified\" are shown on the site; keep evidence-pending places as \"unverified\" (they stay out of every page). kind: base (活動拠点) | area (マッピング対象地域). For `area`, `iso` is the ISO 3166-1 numeric code used to highlight the country polygon. Every feature needs a public `source`.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4034,
+          35.5665
+        ]
+      },
+      "properties": {
+        "id": "tokyo",
+        "status": "verified",
+        "kind": "base",
+        "name": "青山学院大学",
+        "nameEn": "Aoyama Gakuin University",
+        "title": "活動拠点",
+        "summary": "2019年11月に支部として活動を始めました。マッピングはオンラインで、世界中の地域を対象に行います。",
+        "period": "2019–",
+        "source": "現行サイト About us",
+        "links": [
+          {
+            "label": "About を読む",
+            "href": "about/"
+          }
+        ],
+        "todo": "ピン位置は2022年度メンバーの所属学部（地球社会共生学部）がある相模原キャンパスに仮置き。支部の拠点キャンパスをメンバーに確認する。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.94,
+          6.61
+        ]
+      },
+      "properties": {
+        "id": "car",
+        "status": "verified",
+        "kind": "area",
+        "iso": "140",
+        "name": "中央アフリカ共和国",
+        "nameEn": "Central African Republic",
+        "title": "国境なき医師団（MSF）とのマッパソン",
+        "summary": "主に建物をマッピングしました。参加した東京チームは最終7位。地点は国単位で表示しており、作業範囲そのものではありません。",
+        "period": "2019–2020",
+        "source": "SotM2020 ポスター「YouthMappers AGU 2019–2020 Report」",
+        "links": [
+          {
+            "label": "ポスターを見る",
+            "href": "impact/#sotm2020"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.87,
+          -1.94
+        ]
+      },
+      "properties": {
+        "id": "rwanda",
+        "status": "unverified",
+        "kind": "area",
+        "iso": "646",
+        "name": "ルワンダ",
+        "nameEn": "Rwanda",
+        "title": "HOT Tasking Manager でのマッピング",
+        "summary": "Instagram Live でマッピングと検証の方法を配信した際の作業画面に、ルワンダのプロジェクトが写っています。地点は国単位で表示しています。",
+        "period": "2019–2020",
+        "source": "SotM2020 ポスター掲載の作業画面（要確認：プロジェクト番号・期間）",
+        "links": [],
+        "todo": "SotM2020ポスターの作業画面に「MAPPING RWANDA」と写り込んでいるのみ。HOTプロジェクト番号・期間・参加の事実をメンバーに確認してから status を verified に変更する。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+interface Props { title: string; titleJa: string; lede?: string }
+const { title, titleJa, lede } = Astro.props;
+---
+<section class="page-hero theme-dark">
+  <div class="wrap inner">
+    <p class="ja jp-sub">{titleJa}</p>
+    <h1 class="t-display title">{title}</h1>
+    {lede && <p class="t-lede muted lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero { padding-block: clamp(5rem, 3rem + 7vw, 9rem) clamp(3.5rem, 2rem + 4vw, 5.5rem); border-bottom: 1px solid var(--line-dark); position: relative; overflow: hidden; }
+  /* A faint graticule — the site's one recurring motif — instead of decorative gradients. */
+  .page-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px; background-position: center top;
+    mask-image: linear-gradient(90deg, transparent 30%, #000 100%); -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%); }
+  .inner { position: relative; display: grid; gap: 1.25rem; }
+  .ja { color: var(--color-green-bright); font-size: 0.9375rem; }
+  .title { font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); }
+  .lede { margin-top: 0.5rem; }
+</style>

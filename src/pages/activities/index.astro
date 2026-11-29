@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { getActivities, getNews } from '../../lib/content';
+import { placeById } from '../../lib/places';
+import { url, formatDate } from '../../lib/url';
+
+const activities = await getActivities();
+const news = await getNews();
+---
+<BaseLayout title="Activities" description="人道支援マッピング、マッパソン、国際交流、翻訳、教育、地理空間技術を使った活動。">
+  <PageHero title="Activities" titleJa="活動" lede="YouthMappers AGU が取り組んでいる6つの活動です。生み出したものは Impact に、時系列の記録は News にまとめています。" />
+
+  <div class="theme-light">
+    <div class="wrap layout">
+      <nav class="toc" aria-label="活動の一覧">
+        <ul>
+          {activities.map((a) => <li><a href={`#${a.id}`}>{a.data.title}</a></li>)}
+        </ul>
+      </nav>
+      <div class="list">
+        {activities.map((a) => {
+          const related = news.filter((n) => n.data.activities.includes(a.id));
+          const where = a.data.places.map(placeById).filter(Boolean);
+          return (
+            <section id={a.id} class="act" aria-labelledby={`${a.id}-h`}>
+              <p class="en t-small" lang="en">{a.data.titleEn}</p>
+              <h2 id={`${a.id}-h`} class="t-h2 act-title">{a.data.title}</h2>
+              <p class="t-lede">{a.data.summary}</p>
+              <dl class="meta">
+                <div>
+                  <dt class="t-small muted">主な取り組み</dt>
+                  <dd><ul class="points">{a.data.points.map((p) => <li>{p}</li>)}</ul></dd>
+                </div>
+                {where.length > 0 && (
+                  <div>
+                    <dt class="t-small muted">対象地域</dt>
+                    <dd>{where.map((p) => <a class="link" href={url(`impact/#place-${p!.properties.id}`)}>{p!.properties.name}<Icon name="arrow-up-right" /></a>)}</dd>
+                  </div>
+                )}
+                {related.length > 0 && (
+                  <div>
+                    <dt class="t-small muted">関連する記録</dt>
+                    <dd><ul class="points">{related.map((n) => <li><a class="link" href={url(`news/${n.id}/`)}>{n.data.title}</a> <span class="t-small muted t-num">{formatDate(n.data.date, n.data.dateLabel)}</span></li>)}</ul></dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 2rem + 4vw, 6rem); }
+  .toc { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .toc ul { display: grid; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 0.5rem 0 0.5rem 1.25rem; margin-left: -1px; border-left: 1px solid transparent; font-size: 0.875rem; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+  .toc a:hover { color: var(--color-ink); border-color: var(--color-ink); }
+  .act { padding-block: 3.5rem; border-top: 1px solid var(--line); display: grid; gap: 1.25rem; }
+  .act:first-child { padding-top: 0; border-top: 0; }
+  .en { color: var(--accent); font-weight: 500; }
+  .act-title { font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem); }
+  .meta { display: grid; margin-top: 0.75rem; }
+  .meta > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .meta dd { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .points { display: grid; gap: 0.375rem; }
+  .points li { padding-left: 1rem; position: relative; }
+  .points li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 0.375rem; height: 1px; background: currentColor; opacity: 0.5; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; }
+    .toc ul { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; }
+    .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 0.375rem 0.875rem; margin: 0; }
+    .meta > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

@@ -1,0 +1,10 @@
+{
+  "_note": "Chronology shown on About. Every entry needs a public `source`.",
+  "items": [
+    { "date": "2019年11月", "title": "青山学院大学支部として活動開始", "source": "現行サイト About us" },
+    { "date": "2019–2020", "title": "MSF とのマッパソン、MapSwipe ウェブサイトの和訳、Instagram Live での講習", "source": "SotM2020 ポスター" },
+    { "date": "2020年", "title": "State of the Map 2020 でポスター「YouthMappers AGU 2019–2020 Report」を発表", "source": "docs/posters" },
+    { "date": "2021年12月", "title": "UNVT Hackathon Meetup 2022 に向けたベクトルタイル制作マニュアルを公開", "source": "GitHub リポジトリ" },
+    { "date": "2022年5月", "title": "ガチャガチャハッカソンで 3D モデルを制作・公開", "source": "gacha/gachaREADME.md" }
+  ]
+}

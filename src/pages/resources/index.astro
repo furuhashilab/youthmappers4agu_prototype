@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ResourceList from '../../components/ResourceList.astro';
+import Icon from '../../components/Icon.astro';
+import resources from '../../data/resources.json';
+---
+<BaseLayout title="Resources" description="YouthMappers 倫理規定・参加方法・応募手順の和訳、MapSwipe 翻訳、OpenStreetMap の入門資料など。">
+  <PageHero title="Resources" titleJa="公開資料" lede="翻訳した資料、YouthMappers の原典、OpenStreetMap の入門資料をまとめました。資料はすべて外部サイト（主に GitHub）で開きます。" />
+
+  <section class="section-tight theme-light osm" aria-labelledby="osm-intro">
+    <div class="wrap two">
+      <h2 id="osm-intro" class="t-h2">OpenStreetMap とは</h2>
+      <div class="prose">
+        <p class="t-lede">OpenStreetMap（OSM）は、誰でも編集でき、誰でも自由に使える世界地図です。世界中のボランティアが、道路や建物、施設の情報を描き込んでいます。</p>
+        <p class="muted">災害や感染症の流行が起きた地域では、支援に必要な地図が足りないことがあります。衛星画像をもとにオンラインで建物や道路を描けば、離れた場所からでも現地の支援に役立つ地図をつくれます。YouthMappers の活動の中心にあるのが、このマッピングです。</p>
+        <p><a class="link" href="https://learnosm.org/ja/" rel="noopener">LearnOSM で始め方を読む<Icon name="arrow-up-right" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  {resources.groups.map((g, i) => (
+    <section class:list={['section-tight', i % 2 === 0 ? 'theme-mist' : 'theme-light']} aria-labelledby={`g-${g.id}`} id={g.id}>
+      <div class="wrap two">
+        <div>
+          <h2 id={`g-${g.id}`} class="t-h3 gh">{g.title}</h2>
+          <p class="muted t-small gs">{g.summary}</p>
+        </div>
+        <ResourceList group={g.id} />
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .prose { display: grid; gap: 1.25rem; max-width: 40rem; }
+  .gh { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.03em; }
+  .gs { margin-top: 0.75rem; max-width: 24em; font-size: 0.9375rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

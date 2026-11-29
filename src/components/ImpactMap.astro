@@ -1,0 +1,146 @@
+---
+// Interactive activity map + its text alternative. Data: src/data/places.geojson
+import { places } from '../lib/places';
+import { url, isExternal } from '../lib/url';
+import { worldSvg } from '../lib/globe-svg';
+import Icon from './Icon.astro';
+
+const features = places as any[];
+const w = worldSvg(1200);
+---
+<div class="impact" data-impact>
+  <div class="stage">
+    <svg class="flat" viewBox={`0 0 ${w.width} ${w.height}`} aria-hidden="true" data-impact-fallback>
+      <path d={w.land} fill="#17191e" stroke="rgba(255,255,255,0.14)" stroke-width="0.6" />
+      <path d={w.active} fill="rgba(60,196,143,0.32)" stroke="#3cc48f" stroke-width="1" />
+      {w.dots.map((d) => <circle cx={d.x} cy={d.y} r={d.kind === 'base' ? 6 : 5} fill={d.kind === 'base' ? '#f26b2a' : '#3cc48f'} stroke={d.kind === 'base' ? '#fff' : '#08090b'} stroke-width="1.5" />)}
+    </svg>
+    <div class="map" data-impact-map data-places={JSON.stringify(features)} data-countries={url('geojson/countries-110m.geojson')} aria-hidden="true"></div>
+    <p class="hint t-small" data-impact-hint hidden>地図の拡大・移動は、2本指（PC は Ctrl / ⌘ + スクロール）で操作できます。</p>
+  </div>
+
+  <div class="list" role="list" aria-label="活動地域の一覧（地図と同じ内容）">
+    {features.map((f, i) => {
+      const p = f.properties;
+      return (
+        <article class="place" role="listitem" data-place={p.id} id={`place-${p.id}`}>
+          <button type="button" class="place-btn" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`place-body-${p.id}`} data-place-btn={p.id}>
+            <span class:list={['dot', p.kind]} aria-hidden="true"></span>
+            <span class="place-name">
+              <span class="place-title">{p.name}</span>
+              <span class="t-small muted">{p.nameEn} · {p.period}</span>
+            </span>
+            <Icon name="chevron-down" class="chev" />
+          </button>
+          <div class="place-body" id={`place-body-${p.id}`} hidden={i !== 0}>
+            <p class="what">{p.title}</p>
+            <p class="t-small muted">{p.summary}</p>
+            <p class="src t-small muted">出典：{p.source}</p>
+            <ul class="links">
+              {p.links.map((l: any) => (
+                <li><a class="link" href={url(l.href)} rel={isExternal(l.href) ? 'noopener' : undefined}>{l.label}<Icon name="arrow-up-right" /></a></li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .impact { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; border: 1px solid var(--line-dark); border-radius: 16px; overflow: hidden; background: #0c0d10; }
+  .stage { position: relative; min-height: 28rem; border-right: 1px solid var(--line-dark); }
+  .flat, .map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .flat { padding: 2rem; object-fit: contain; }
+  .map { opacity: 0; transition: opacity 0.8s var(--ease); }
+  .impact.is-live .map { opacity: 1; }
+  .impact.is-live .flat { opacity: 0; }
+  .hint { position: absolute; left: 1rem; bottom: 1rem; right: 1rem; color: var(--color-slate); pointer-events: none; }
+  .list { display: flex; flex-direction: column; }
+  .place { border-bottom: 1px solid var(--line-dark); }
+  .place:last-child { border-bottom: 0; }
+  .place-btn { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.875rem; padding: 1.125rem 1.25rem; text-align: left; transition: background-color 0.2s; }
+  .place-btn:hover { background: rgb(255 255 255 / 0.03); }
+  .place-title { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; }
+  .place-name { display: grid; }
+  .place-title { display: block; }
+  .dot { width: 0.625rem; height: 0.625rem; border-radius: 50%; }
+  .dot.base { background: var(--color-pin); box-shadow: 0 0 0 4px rgb(242 107 42 / 0.2); }
+  .dot.area { background: var(--color-green-bright); box-shadow: 0 0 0 4px rgb(60 196 143 / 0.18); }
+  .place-btn :global(.chev) { width: 1rem; height: 1rem; color: var(--color-slate); transition: transform 0.25s var(--ease); }
+  .place-btn[aria-expanded='true'] :global(.chev) { transform: rotate(180deg); }
+  .place-btn[aria-expanded='true'] { background: rgb(255 255 255 / 0.04); }
+  .place-body { padding: 0 1.25rem 1.25rem 2.75rem; display: grid; gap: 0.5rem; background: rgb(255 255 255 / 0.04); }
+  .what { font-weight: 500; line-height: 1.5; }
+  .src { font-size: 0.75rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.25rem; font-size: 0.875rem; }
+  @media (max-width: 960px) {
+    .impact { grid-template-columns: 1fr; }
+    .stage { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line-dark); }
+    .flat { padding: 1rem; }
+  }
+</style>
+
+<script>
+  import { buildStyle, webglAvailable, type Place } from '../scripts/map-style';
+  import { loadMapLibre } from '../scripts/maplibre';
+
+  document.querySelectorAll<HTMLElement>('[data-impact]').forEach((root) => {
+    const el = root.querySelector<HTMLElement>('[data-impact-map]')!;
+    const places = JSON.parse(el.dataset.places!) as Place[];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-place-btn]')];
+    let map: import('maplibre-gl').Map | null = null;
+    let selected: string | null = null;
+
+    function select(id: string, opts: { fly?: boolean; toggle?: boolean } = {}) {
+      buttons.forEach((b) => {
+        const on = b.dataset.placeBtn === id && !(opts.toggle && b.getAttribute('aria-expanded') === 'true');
+        b.setAttribute('aria-expanded', String(on));
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (map) {
+        if (selected) map.setFeatureState({ source: 'places', id: selected }, { selected: false });
+        map.setFeatureState({ source: 'places', id }, { selected: true });
+        const p = places.find((x) => x.properties.id === id);
+        if (opts.fly && p) map.flyTo({ center: p.geometry.coordinates, zoom: p.properties.kind === 'base' ? 3.2 : 3, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1600 });
+      }
+      selected = id;
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.placeBtn!, { fly: true, toggle: true })));
+
+    async function init() {
+      if (!webglAvailable()) return;
+      const { Map, NavigationControl } = await loadMapLibre();
+      map = new Map({
+        container: el,
+        style: buildStyle({ countriesUrl: el.dataset.countries!, places, globe: false }),
+        center: [75, 12], zoom: 0.9, minZoom: 0.6, maxZoom: 6,
+        cooperativeGestures: true, // page scroll is never captured by the map
+        dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        attributionControl: { compact: true, customAttribution: 'Natural Earth' },
+        renderWorldCopies: false,
+      });
+      map.touchZoomRotate.disableRotation();
+      map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+      map.on('load', () => {
+        root.classList.add('is-live');
+        root.querySelector<HTMLElement>('[data-impact-hint]')!.hidden = false;
+        map!.fitBounds([[-20, -25], [150, 50]], { padding: 24, duration: 0 });
+        const first = buttons.find((b) => b.getAttribute('aria-expanded') === 'true');
+        if (first) select(first.dataset.placeBtn!);
+      });
+      const layers = ['area-dot', 'area-halo', 'base-dot', 'base-halo', 'land-active'];
+      map.on('click', (e) => {
+        const f = map!.queryRenderedFeatures(e.point, { layers });
+        let id = f.find((x) => x.layer.source === 'places')?.properties?.id as string | undefined;
+        if (!id) { const iso = f.find((x) => x.layer.id === 'land-active')?.properties?.iso; id = places.find((p) => p.properties.iso === iso)?.properties.id; }
+        if (id) { select(id); root.querySelector(`[data-place="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      });
+      map.on('mousemove', (e) => { map!.getCanvas().style.cursor = map!.queryRenderedFeatures(e.point, { layers }).length ? 'pointer' : ''; });
+    }
+    // Lazy: create the WebGL map only when it approaches the viewport.
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); init().catch(() => {}); } }, { rootMargin: '300px' });
+    io.observe(root);
+  });
+</script>

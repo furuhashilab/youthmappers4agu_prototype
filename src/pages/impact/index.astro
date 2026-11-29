@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ImpactMap from '../../components/ImpactMap.astro';
+import Icon from '../../components/Icon.astro';
+import { url, isExternal } from '../../lib/url';
+
+// Images referenced by `image` in src/data/works.json are looked up here by file name.
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/{photos,works}/*.{jpg,webp,png}', { eager: true });
+const imageFor = (name?: string) => name ? Object.entries(images).find(([k]) => k.includes(`/${name}.`))?.[1].default : undefined;
+
+const works = await getCollection('works');
+const featured = works.find((w) => w.id === 'sotm2020')!;
+const rest = works.filter((w) => w.id !== 'sotm2020');
+const posterImg = imageFor(featured.data.image)!;
+---
+<BaseLayout title="Impact" description="活動地域のマップと、ポスター・3D モデル・マニュアル・翻訳などの成果物。">
+  <PageHero title="Impact" titleJa="成果" lede="私たちの活動が生み出した地図、資料、制作物です。" />
+
+  <section class="section-tight theme-dark" aria-labelledby="map-h">
+    <div class="wrap">
+      <SectionHead id="map-h" title="活動地域" align="split" lede="オレンジのピンが活動拠点、緑の国がマッピングの対象地域です。対象地域は国単位で表示しており、実際の作業範囲そのものではありません。公開資料で確認できた地域だけを掲載しています。" />
+      <ImpactMap />
+    </div>
+  </section>
+
+  <section class="section-tight theme-light" aria-labelledby="works-h">
+    <div class="wrap">
+      <SectionHead id="works-h" title="成果物" lede="ポスター、3D モデル、マニュアル、翻訳。いずれもオープンライセンスで公開しています。" />
+
+      <article id={featured.id} class="feature">
+        <a class="poster" href={url('documents/SotM2020poster_YouthMappersAGU.pdf')} aria-label="ポスター PDF を開く">
+          <Image src={posterImg} alt="ポスター「YouthMappers AGU 2019–2020 Report」。MSF とのマッパソン、MapSwipe の日本語訳、Instagram Live での講習の3項目を写真付きで紹介している。" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" loading="lazy" />
+        </a>
+        <div class="feature-text">
+          <p class="kind t-small t-num">{featured.data.kind} · {featured.data.year}</p>
+          <h3 class="t-h2 ftitle" lang="en">{featured.data.title}</h3>
+          <p class="t-lede">{featured.data.summary}</p>
+          <dl class="meta t-small">
+            <div><dt class="muted">発表</dt><dd>State of the Map 2020</dd></div>
+            {featured.data.credit && <div><dt class="muted">著者</dt><dd lang="en">{featured.data.credit}</dd></div>}
+            <div><dt class="muted">ライセンス</dt><dd>{featured.data.license}</dd></div>
+          </dl>
+          <ul class="links">
+            {featured.data.links.map((l) => <li><a class="btn btn-primary" href={url(l.href)} rel={isExternal(l.href) ? 'noopener' : undefined}>{l.label}</a></li>)}
+          </ul>
+        </div>
+      </article>
+
+      <div class="grid">
+        {rest.map((w) => {
+          const img = imageFor(w.data.image);
+          return (
+            <article id={w.id} class:list={['work', { 'has-img': img }]}>
+              {img && <div class="work-img"><Image src={img} alt={`${w.data.title} の 3D モデル（STL から描画）`} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 50vw" loading="lazy" /></div>}
+              <div class="work-text">
+                <p class="kind t-small t-num">{w.data.kind} · {w.data.year}</p>
+                <h3 class="t-h3">{w.data.title}</h3>
+                <p class="muted sum">{w.data.summary}</p>
+                <p class="t-small muted">ライセンス：{w.data.license}</p>
+                <ul class="wlinks">
+                  {w.data.links.map((l) => <li><a class="link" href={url(l.href)} rel={isExternal(l.href) ? 'noopener' : undefined}>{l.label}<Icon name="arrow-up-right" /></a></li>)}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p class="t-small muted note">3D モデルの画像は、公開されている STL ファイルからこのサイト用に描画したものです。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-bottom: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .poster { display: block; background: var(--color-mist); padding: clamp(1rem, 3vw, 2.5rem); border-radius: 16px; }
+  .poster :global(img) { width: 100%; height: auto; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); transition: transform 0.4s var(--ease); }
+  .poster:hover :global(img) { transform: scale(1.01); }
+  .feature-text { display: grid; gap: 1.25rem; justify-items: start; }
+  .ftitle { font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem); }
+  .kind { color: var(--accent); font-weight: 500; }
+  .meta { display: grid; width: 100%; }
+  .meta > div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding-block: 0.625rem; border-top: 1px solid var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .links li:nth-child(n + 2) :global(.btn) { background: transparent; color: var(--color-ink); border: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 4vw, 4rem); }
+  .work { padding-block: 2.5rem; border-bottom: 1px solid var(--line); display: grid; gap: 1.25rem; align-content: start; scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .work-img { background: var(--color-ink); border-radius: 12px; aspect-ratio: 16 / 10; overflow: hidden; display: grid; place-items: center; }
+  .work-img :global(img) { width: 72%; height: auto; }
+  .work-text { display: grid; gap: 0.625rem; }
+  .sum { font-size: 0.9375rem; line-height: 1.75; }
+  .wlinks { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; margin-top: 0.25rem; }
+  .note { margin-top: 2rem; }
+  @media (max-width: 860px) { .feature, .grid { grid-template-columns: 1fr; } }
+</style>

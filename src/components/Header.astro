@@ -1,0 +1,96 @@
+---
+import { nav, site } from '../data/site';
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(url(href));
+---
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
+  <div class="wrap bar">
+    <a href={url()} class="brand" aria-label={`${site.name} ホーム`}>
+      <span class="mark"><img src={url('logos/agu-symbol.png')} alt="" width="20" height="24" /></span>
+      <span class="name">YouthMappers <span class="agu">AGU</span></span>
+    </a>
+    <nav class="nav-desktop" aria-label="メインメニュー">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-btn>
+      <span class="sr-only" data-menu-label>メニューを開く</span>
+      <Icon name="menu" class="i-open" />
+      <Icon name="x" class="i-close" />
+    </button>
+  </div>
+  <nav id="mobile-nav" class="nav-mobile" aria-label="メインメニュー" hidden data-menu>
+    <ul class="wrap">
+      <li><a href={url()} aria-current={path === url() ? 'page' : undefined}>Home</a></li>
+      {nav.map((n) => (
+        <li><a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    color: #f5f5f7;
+    background: rgb(8 9 11 / 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  /* Over the hero: fully transparent until the page scrolls. */
+  .site-header.is-overlay { position: fixed; inset-inline: 0; background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header.is-overlay.is-scrolled, .site-header.is-open { background: rgb(8 9 11 / 0.72); border-color: rgb(255 255 255 / 0.08); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+  .bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.625rem; font-weight: 600; letter-spacing: -0.02em; font-size: 0.9375rem; }
+  /* The YouthMappers mark is navy/orange; a white tile keeps it legible on dark without recolouring the logo. */
+  .mark { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; background: #fff; border-radius: 6px; }
+  .mark img { width: 1.1rem; height: auto; }
+  .agu { color: var(--color-slate); font-weight: 500; }
+  .nav-desktop ul { display: flex; gap: 0.25rem; }
+  .nav-desktop a { display: block; padding: 0.375rem 0.75rem; font-size: 0.8125rem; color: rgb(245 245 247 / 0.72); border-radius: 6px; transition: color 0.2s; }
+  .nav-desktop a:hover, .nav-desktop a[aria-current='page'] { color: #fff; }
+  .nav-desktop a[aria-current='page'] { background: rgb(255 255 255 / 0.08); }
+  .menu-btn { display: none; width: 2.75rem; height: 2.75rem; margin-right: -0.625rem; place-items: center; border-radius: 8px; }
+  .menu-btn :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .menu-btn :global(.i-close) { display: none; }
+  .menu-btn[aria-expanded='true'] :global(.i-open) { display: none; }
+  .menu-btn[aria-expanded='true'] :global(.i-close) { display: block; }
+  .nav-mobile { border-top: 1px solid rgb(255 255 255 / 0.08); padding-block: 0.5rem 1.5rem; height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+  .nav-mobile a { display: block; padding: 0.875rem 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+  .nav-mobile a[aria-current='page'] { color: var(--color-green-bright); }
+  @media (max-width: 860px) {
+    .nav-desktop { display: none; }
+    .menu-btn { display: grid; }
+  }
+  @media (min-width: 861px) { .nav-mobile { display: none; } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const btn = header.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
+  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+  const label = header.querySelector<HTMLElement>('[data-menu-label]')!;
+  const setOpen = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'メニューを閉じる' : 'メニューを開く';
+    menu.hidden = !open;
+    header.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 24);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+</script>
