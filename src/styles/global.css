@@ -1,8 +1,8 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource/noto-sans-jp/400.css';
-@import '@fontsource/noto-sans-jp/500.css';
-@import '@fontsource/noto-sans-jp/700.css';
+@import '@fontsource-variable/inter/wght.css';
+/* Japanese uses the OS font (Hiragino / Noto Sans CJK / Yu Gothic) instead of a self-hosted
+   Noto Sans JP: v0.1 shipped 751 font files (20.9 MB) and 106 KB of gzipped @font-face CSS.
+   See IMPLEMENTATION_REPORT.md › Performance. */
 
 /* ── Design tokens ─────────────────────────────────────────────
    Edit colours/type here only. Tailwind utilities (bg-ink, text-slate …)
@@ -18,7 +18,7 @@
   --color-green-bright: #3cc48f; /* accent on dark */
   --color-pin: #f26b2a;        /* location pin only (base marker), from the AGU logo */
 
-  --font-sans: 'Inter Variable', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', sans-serif;
+  --font-sans: 'Inter Variable', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;
 }
 
 :root {

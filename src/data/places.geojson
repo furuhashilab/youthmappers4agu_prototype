@@ -1,33 +1,27 @@
 {
   "type": "FeatureCollection",
-  "_note": "Single source for the Hero globe, the Impact map and its text list. Only features with status \"verified\" are shown on the site; keep evidence-pending places as \"unverified\" (they stay out of every page). kind: base (活動拠点) | area (マッピング対象地域). For `area`, `iso` is the ISO 3166-1 numeric code used to highlight the country polygon. Every feature needs a public `source`.",
+  "_note": "Single source for the Hero globe, the Impact map and place lists. Only status \"verified\" features are published. kind: base (活動拠点) | venue (イベント開催地) | area (マッピング対象地域). precision: exact | representative (代表地点) | country (国単位。iso の国を塗る). Activities link to places from src/content/news/*.md (`places:`), so place features carry no activity text.",
   "features": [
     {
       "type": "Feature",
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.4034,
+          139.4026,
           35.5665
         ]
       },
       "properties": {
-        "id": "tokyo",
+        "id": "sagamihara",
         "status": "verified",
         "kind": "base",
-        "name": "青山学院大学",
-        "nameEn": "Aoyama Gakuin University",
-        "title": "活動拠点",
-        "summary": "2019年11月に支部として活動を始めました。マッピングはオンラインで、世界中の地域を対象に行います。",
-        "period": "2019–",
-        "source": "現行サイト About us",
-        "links": [
-          {
-            "label": "About を読む",
-            "href": "about/"
-          }
-        ],
-        "todo": "ピン位置は2022年度メンバーの所属学部（地球社会共生学部）がある相模原キャンパスに仮置き。支部の拠点キャンパスをメンバーに確認する。"
+        "precision": "exact",
+        "name": "青山学院大学 相模原キャンパス",
+        "nameEn": "Aoyama Gakuin University, Sagamihara Campus",
+        "region": "神奈川県相模原市",
+        "source": "団体関係者による確認（2026-11-29）",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／way 72302039（キャンパス敷地の代表点）",
+        "checkedAt": "2026-11-29"
       }
     },
     {
@@ -43,19 +37,436 @@
         "id": "car",
         "status": "verified",
         "kind": "area",
-        "iso": "140",
+        "precision": "country",
         "name": "中央アフリカ共和国",
         "nameEn": "Central African Republic",
-        "title": "国境なき医師団（MSF）とのマッパソン",
-        "summary": "主に建物をマッピングしました。参加した東京チームは最終7位。地点は国単位で表示しており、作業範囲そのものではありません。",
-        "period": "2019–2020",
-        "source": "SotM2020 ポスター「YouthMappers AGU 2019–2020 Report」",
-        "links": [
-          {
-            "label": "ポスターを見る",
-            "href": "impact/#sotm2020"
-          }
+        "region": "中央アフリカ",
+        "iso": [
+          "140"
+        ],
+        "note": "国単位の表示です。実際の作業範囲ではありません。",
+        "source": "SotM2020 ポスター",
+        "coordSource": "国の代表位置（v0.1 から継続・手動設定）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.346,
+          36.636
         ]
+      },
+      "properties": {
+        "id": "turkey-hatay",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "トルコ南部（オスマニエ・ハタイ周辺）",
+        "nameEn": "Southern Türkiye (Osmaniye–Hatay)",
+        "region": "トルコ",
+        "note": "トルコ・シリア地震支援マッパソンで取り組んだ HOT #14233（Osmaniye, Dörtyol, İskenderun, Kırıkhan）の範囲の中心です。シリア側の作業は記事から確認できないため表示していません。",
+        "source": "CONTENT_AUDIT C-01（HOT #14233）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #14233 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.425,
+          27.042
+        ]
+      },
+      "properties": {
+        "id": "yoron",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "与論島",
+        "nameEn": "Yoron Island",
+        "region": "鹿児島県大島郡与論町",
+        "note": "HOT #19113（Farmland Mapping 2025 Yoron Island）の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-08 / C-10（HOT #19113）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #19113 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.84,
+          22.024
+        ]
+      },
+      "properties": {
+        "id": "myanmar",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "ミャンマー中部（マンダレー周辺）",
+        "nameEn": "Central Myanmar",
+        "region": "ミャンマー",
+        "note": "HOT #18577 の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-09（HOT #18577）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #18577 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.975,
+          10.967
+        ]
+      },
+      "properties": {
+        "id": "cebu",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "セブ島北部",
+        "nameEn": "Northern Cebu",
+        "region": "フィリピン・セブ州",
+        "note": "HOT #32511（Building Mapping/Updating in Northern Cebu）の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-14（HOT #32511）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #32511 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.469,
+          7.0075
+        ]
+      },
+      "properties": {
+        "id": "se-asia-floods",
+        "status": "verified",
+        "kind": "area",
+        "precision": "country",
+        "name": "タイ南部・インドネシア・スリランカ",
+        "nameEn": "Southern Thailand, Indonesia & Sri Lanka",
+        "region": "東南・南アジア",
+        "iso": [
+          "764",
+          "360",
+          "144"
+        ],
+        "note": "国単位の表示です。点はタイ南部の代表位置（ハートヤイ）です。",
+        "source": "CONTENT_AUDIT C-15",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／relation 19981578（ハートヤイ）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.6,
+          39.035
+        ]
+      },
+      "properties": {
+        "id": "rikuzentakata",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "陸前高田市",
+        "nameEn": "Rikuzentakata",
+        "region": "岩手県陸前高田市",
+        "note": "HOT #49143 の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-16（HOT #49143）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #49143 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.621,
+          17.947
+        ]
+      },
+      "properties": {
+        "id": "vientiane",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "ビエンチャン",
+        "nameEn": "Vientiane",
+        "region": "ラオス",
+        "note": "HOT #44787 の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-16（HOT #44787）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #44787 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.149,
+          8.405
+        ]
+      },
+      "properties": {
+        "id": "freetown",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "フリータウン東部",
+        "nameEn": "Eastern Freetown",
+        "region": "シエラレオネ",
+        "note": "HOT #44589 の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-16（HOT #44589）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #44589 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.882,
+          -10.36
+        ]
+      },
+      "properties": {
+        "id": "chambeshi",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "チャンベシ",
+        "nameEn": "Chambeshi",
+        "region": "ザンビア",
+        "note": "HOT #48780 の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-16（HOT #48780）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #48780 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.974,
+          1.985
+        ]
+      },
+      "properties": {
+        "id": "mongbwalu",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "モンブワル",
+        "nameEn": "Mongbwalu",
+        "region": "コンゴ民主共和国・イトゥリ州",
+        "note": "HOT #51222 の範囲の中心です。",
+        "source": "CONTENT_AUDIT C-17（HOT #51222）",
+        "coordSource": "HOT Tasking Manager API：プロジェクト #51222 の対象範囲（areaOfInterest）の中心（2026-11-29 取得）",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.5018,
+          34.6637
+        ]
+      },
+      "properties": {
+        "id": "namba",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "大阪・難波周辺",
+        "nameEn": "Namba, Osaka",
+        "region": "大阪府大阪市",
+        "note": "現地を歩いて調べたマッピングパーティーの代表地点です。",
+        "source": "CONTENT_AUDIT C-18",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／node 280487841",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.3948,
+          35.5687
+        ]
+      },
+      "properties": {
+        "id": "fuchinobe",
+        "status": "verified",
+        "kind": "area",
+        "precision": "representative",
+        "name": "淵野辺駅南口周辺",
+        "nameEn": "Fuchinobe Station (South)",
+        "region": "神奈川県相模原市",
+        "note": "現地を歩いて調べたマッピングパーティーの代表地点です。",
+        "source": "CONTENT_AUDIT C-19",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／node 1135519511",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.5056,
+          34.7072
+        ]
+      },
+      "properties": {
+        "id": "venue-osaka-2026",
+        "status": "verified",
+        "kind": "venue",
+        "precision": "representative",
+        "name": "大阪・中崎町",
+        "nameEn": "Nakazakicho, Osaka",
+        "region": "大阪府大阪市",
+        "note": "SotM Asia 2026 Osaka の会場がある地区の代表地点です。",
+        "source": "CONTENT_AUDIT C-18",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／node 5411378294",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.0676,
+          14.6504
+        ]
+      },
+      "properties": {
+        "id": "venue-manila-2025",
+        "status": "verified",
+        "kind": "venue",
+        "precision": "representative",
+        "name": "フィリピン大学ディリマン校",
+        "nameEn": "University of the Philippines Diliman",
+        "region": "フィリピン・ケソン市",
+        "note": "SotM 2025 の会場です。",
+        "source": "CONTENT_AUDIT C-13",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／relation 20670730",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.4935,
+          13.7525
+        ]
+      },
+      "properties": {
+        "id": "venue-bangkok-2023",
+        "status": "verified",
+        "kind": "venue",
+        "precision": "representative",
+        "name": "バンコク",
+        "nameEn": "Bangkok",
+        "region": "タイ",
+        "note": "SotM Asia 2023 / FOSS4G Thailand の開催都市の代表地点です。",
+        "source": "CONTENT_AUDIT C-03",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／relation 92277",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.7363,
+          42.213
+        ]
+      },
+      "properties": {
+        "id": "venue-prizren-2023",
+        "status": "verified",
+        "kind": "venue",
+        "precision": "representative",
+        "name": "プリズレン",
+        "nameEn": "Prizren",
+        "region": "コソボ",
+        "note": "SotM 2023 の開催都市の代表地点です。",
+        "source": "CONTENT_AUDIT C-02",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／node 150906142",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.7346,
+          13.1389
+        ]
+      },
+      "properties": {
+        "id": "venue-legazpi-2022",
+        "status": "verified",
+        "kind": "venue",
+        "precision": "representative",
+        "name": "レガスピ",
+        "nameEn": "Legazpi",
+        "region": "フィリピン・アルバイ州",
+        "note": "SotM Asia 2022 の開催都市の代表地点です。",
+        "source": "CONTENT_AUDIT C-21",
+        "coordSource": "座標：OpenStreetMap / Nominatim（2026-11-29 取得）／relation 3488060",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.84003,
+          34.76444
+        ]
+      },
+      "properties": {
+        "id": "venue-kakogawa-2022",
+        "status": "verified",
+        "kind": "venue",
+        "precision": "exact",
+        "name": "加古川商工会議所",
+        "nameEn": "Kakogawa Chamber of Commerce",
+        "region": "兵庫県加古川市",
+        "note": "SotM Japan 2022 の会場です（記事のOSMリンクの座標）。",
+        "source": "CONTENT_AUDIT C-22",
+        "coordSource": "出典記事内の OpenStreetMap リンク（34.76444, 134.84003）",
+        "checkedAt": "2026-11-29"
       }
     },
     {
@@ -71,15 +482,17 @@
         "id": "rwanda",
         "status": "unverified",
         "kind": "area",
-        "iso": "646",
+        "precision": "country",
         "name": "ルワンダ",
         "nameEn": "Rwanda",
-        "title": "HOT Tasking Manager でのマッピング",
-        "summary": "Instagram Live でマッピングと検証の方法を配信した際の作業画面に、ルワンダのプロジェクトが写っています。地点は国単位で表示しています。",
-        "period": "2019–2020",
-        "source": "SotM2020 ポスター掲載の作業画面（要確認：プロジェクト番号・期間）",
-        "links": [],
-        "todo": "SotM2020ポスターの作業画面に「MAPPING RWANDA」と写り込んでいるのみ。HOTプロジェクト番号・期間・参加の事実をメンバーに確認してから status を verified に変更する。"
+        "region": "ルワンダ",
+        "iso": [
+          "646"
+        ],
+        "source": "SotM2020 ポスターの画面への写り込み",
+        "coordSource": "国の代表位置（手動設定）",
+        "checkedAt": "2026-11-29",
+        "todo": "HOT プロジェクト番号・期間・参加の事実を確認してから status を verified にする。"
       }
     }
   ]

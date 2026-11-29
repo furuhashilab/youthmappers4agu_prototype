@@ -3,44 +3,65 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import NewsList from '../../components/NewsList.astro';
 import Icon from '../../components/Icon.astro';
-import { getNews } from '../../lib/content';
+import { getNews, getActivities } from '../../lib/content';
 import { external } from '../../data/site';
 
 const news = await getNews();
+const activities = await getActivities();
+const thisYear = news[0].data.date.getFullYear();
+// "Latest" = the two most recent activity years (2025–2026 at the time of writing).
+const latestYears = [thisYear, thisYear - 1];
+const latest = news.filter((n) => latestYears.includes(n.data.date.getFullYear()));
+const archive = news.filter((n) => !latestYears.includes(n.data.date.getFullYear()));
 const years = [...new Set(news.map((n) => n.data.date.getFullYear()))].sort((a, b) => b - a);
-const categories = [...new Set(news.map((n) => n.data.category))];
+const archiveYears = years.filter((y) => !latestYears.includes(y));
+const usedCats = activities.filter((a) => news.some((n) => n.data.activities.includes(a.id)));
 ---
-<BaseLayout title="News" description="YouthMappers AGU の活動報告・発表・制作の記録。年度別アーカイブと Medium 記事へのリンク。">
-  <PageHero title="News" titleJa="活動報告" lede="いつ、何をしたかの記録です。古橋研究室の Medium に掲載した記事へのリンクも、ここにまとめていきます。">
-    <p class="medium"><a class="link" href={external.medium} rel="noopener">古橋研究室 Medium を見る<Icon name="arrow-up-right" /></a></p>
+<BaseLayout title="News" description="YouthMappers AGU の活動記録。2025〜2026年の最新の活動、年別のアーカイブ、カテゴリ別の絞り込み、古橋研究室 Medium の元記事へのリンク。">
+  <PageHero title="News" titleJa="活動記録" lede="いつ、何をしたかの記録です。1つの活動に複数の Medium 記事がある場合は、まとめて出典として載せています。">
+    <p class="medium">
+      <a class="link" href={external.medium} rel="noopener">古橋研究室 Medium<Icon name="arrow-up-right" /></a>
+      <a class="link" href={external.mediumArchive} rel="noopener">Medium アーカイブ<Icon name="arrow-up-right" /></a>
+    </p>
   </PageHero>
 
   <section class="section-tight theme-light">
     <div class="wrap layout">
       <aside class="side" aria-label="絞り込み">
-        <h2 class="t-small side-h">カテゴリ</h2>
-        <div class="filters" role="group" aria-label="カテゴリで絞り込む" data-filters>
-          <button type="button" aria-pressed="true" data-cat="">すべて</button>
-          {categories.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
+        <h2 class="t-small side-h" id="f-cat">カテゴリ</h2>
+        <div class="filters" role="group" aria-labelledby="f-cat" data-filter="cat">
+          <button type="button" aria-pressed="true" data-value="">すべて</button>
+          {usedCats.map((a) => <button type="button" aria-pressed="false" data-value={a.id}>{a.data.title}</button>)}
         </div>
-        <h2 class="t-small side-h">年</h2>
-        <ul class="years">{years.map((y) => <li><a href={`#y${y}`} class="t-num">{y}</a></li>)}</ul>
+        <h2 class="t-small side-h" id="f-year">年</h2>
+        <div class="filters" role="group" aria-labelledby="f-year" data-filter="year">
+          <button type="button" aria-pressed="true" data-value="">すべて</button>
+          {years.map((y) => <button type="button" aria-pressed="false" data-value={String(y)} class="t-num">{y}</button>)}
+        </div>
+        <p class="t-small muted status" role="status" aria-live="polite" data-status></p>
       </aside>
       <div>
-        {years.map((y) => (
-          <section class="year" id={`y${y}`} aria-labelledby={`y${y}-h`} data-year>
-            <h2 id={`y${y}-h`} class="t-h2 t-num yh">{y}</h2>
-            <NewsList items={news.filter((n) => n.data.date.getFullYear() === y)} />
-          </section>
-        ))}
-        <p class="t-small muted note">2023年以降の活動記録は現在整理中です。</p>
+        <section class="block" aria-labelledby="latest-h" data-block>
+          <h2 id="latest-h" class="t-h2 bh">Latest <span class="bh-sub muted t-num">{latestYears[1]}–{latestYears[0]}</span></h2>
+          <NewsList items={latest} headingLevel="h3" />
+        </section>
+        <section class="block" aria-labelledby="archive-h" data-block>
+          <h2 id="archive-h" class="t-h2 bh">Archive</h2>
+          {archiveYears.map((y) => (
+            <section class="year" id={`y${y}`} aria-labelledby={`y${y}-h`} data-block>
+              <h3 id={`y${y}-h`} class="yh t-num">{y}</h3>
+              <NewsList items={archive.filter((n) => n.data.date.getFullYear() === y)} headingLevel="h4" compact />
+            </section>
+          ))}
+        </section>
+        <p class="t-small muted note" data-empty hidden>この条件の記録はありません。</p>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .medium { margin-top: 0.5rem; }
+  .medium { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
   .side { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; display: grid; gap: 0.875rem; }
   .side-h { font-weight: 600; }
@@ -48,24 +69,51 @@ const categories = [...new Set(news.map((n) => n.data.category))];
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .filters button { min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; transition: background-color 0.2s, color 0.2s; }
   .filters button[aria-pressed='true'] { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
-  .years { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9375rem; }
-  .years a:hover { color: var(--accent); }
-  .year + .year { margin-top: 4rem; }
-  .yh { margin-bottom: 1rem; }
+  .status:empty { display: none; }
+  .block + .block { margin-top: 5rem; }
+  .bh { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem; }
+  .bh-sub { font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+  .year { margin-top: 2rem; }
+  .yh { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
   .note { margin-top: 3rem; }
   [hidden] { display: none !important; }
   @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }
 </style>
 
 <script>
-  // Progressive enhancement: without JS every report stays visible.
-  const group = document.querySelector('[data-filters]');
-  group?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest('button');
-    if (!btn) return;
-    const cat = btn.dataset.cat!;
-    group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    document.querySelectorAll<HTMLElement>('[data-news-item]').forEach((li) => (li.hidden = !!cat && li.dataset.cat !== cat));
-    document.querySelectorAll<HTMLElement>('[data-year]').forEach((s) => (s.hidden = !s.querySelector('[data-news-item]:not([hidden])')));
-  });
+  // Progressive enhancement: without JS every record stays visible.
+  // Supports ?cat=<activity id>&year=<yyyy> so other pages can link to a filtered view.
+  const state: Record<string, string> = { cat: '', year: '' };
+  const params = new URLSearchParams(location.search);
+  for (const k of ['cat', 'year']) state[k] = params.get(k) ?? '';
+  const statusEl = document.querySelector<HTMLElement>('[data-status]')!;
+
+  function apply() {
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) => {
+      const k = g.dataset.filter!;
+      let matched = false;
+      g.querySelectorAll<HTMLButtonElement>('button').forEach((b) => { const on = b.dataset.value === state[k]; matched ||= on; b.setAttribute('aria-pressed', String(on)); });
+      if (!matched) { state[k] = ''; g.querySelector('button')!.setAttribute('aria-pressed', 'true'); }
+    });
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-news-item]').forEach((li) => {
+      const ok = (!state.cat || li.dataset.cat!.split(' ').includes(state.cat)) && (!state.year || li.dataset.year === state.year);
+      li.hidden = !ok; if (ok) shown++;
+    });
+    // Hide year/section blocks that have nothing left (innermost first).
+    [...document.querySelectorAll<HTMLElement>('[data-block]')].reverse().forEach((s) => (s.hidden = !s.querySelector('[data-news-item]:not([hidden])')));
+    document.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
+    statusEl.textContent = state.cat || state.year ? `${shown}件を表示中` : '';
+    const q = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
+    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+  }
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) =>
+    g.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      state[g.dataset.filter!] = b.dataset.value!;
+      apply();
+    }),
+  );
+  if (state.cat || state.year) apply();
 </script>

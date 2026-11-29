@@ -4,13 +4,14 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import { getActivities, getNews } from '../../lib/content';
 import { placeById } from '../../lib/places';
-import { url, formatDate } from '../../lib/url';
+import { url } from '../../lib/url';
 
 const activities = await getActivities();
 const news = await getNews();
+const EXAMPLES = 3;
 ---
-<BaseLayout title="Activities" description="人道支援マッピング、マッパソン、国際交流、翻訳、教育、地理空間技術を使った活動。">
-  <PageHero title="Activities" titleJa="活動" lede="YouthMappers AGU が取り組んでいる6つの活動です。生み出したものは Impact に、時系列の記録は News にまとめています。" />
+<BaseLayout title="Activities" description="人道支援マッピング、災害支援マッピング、マッパソン、国際交流、教育・普及、翻訳・オープンプロジェクト。YouthMappers AGU の6つの活動。">
+  <PageHero title="Activities" titleJa="活動" lede="YouthMappers AGU が取り組んでいる活動の種類です。生み出したものは Impact に、日付順の記録は News にまとめています。" />
 
   <div class="theme-light">
     <div class="wrap layout">
@@ -21,31 +22,30 @@ const news = await getNews();
       </nav>
       <div class="list">
         {activities.map((a) => {
-          const related = news.filter((n) => n.data.activities.includes(a.id));
-          const where = a.data.places.map(placeById).filter(Boolean);
+          const recs = news.filter((n) => n.data.activities.includes(a.id));
+          const where = [...new Set(recs.flatMap((n) => n.data.places))].map(placeById).filter((p) => p && p.properties.kind === 'area');
+          const years = recs.map((n) => n.data.date.getFullYear());
           return (
             <section id={a.id} class="act" aria-labelledby={`${a.id}-h`}>
               <p class="en t-small" lang="en">{a.data.titleEn}</p>
               <h2 id={`${a.id}-h`} class="t-h2 act-title">{a.data.title}</h2>
               <p class="t-lede">{a.data.summary}</p>
-              <dl class="meta">
-                <div>
-                  <dt class="t-small muted">主な取り組み</dt>
-                  <dd><ul class="points">{a.data.points.map((p) => <li>{p}</li>)}</ul></dd>
+              {recs.length > 0 && (
+                <div class="examples">
+                  <h3 class="t-small ex-h">最近の事例 <span class="muted t-num">{recs.length}件 · {Math.min(...years)}–{Math.max(...years)}</span></h3>
+                  <ol class="ex-list">
+                    {recs.slice(0, EXAMPLES).map((n) => (
+                      <li><a class="ex" href={url(`news/${n.id}/`)}><span class="t-small t-num muted when">{n.data.dateLabel}</span><span class="ex-title">{n.data.title}</span></a></li>
+                    ))}
+                  </ol>
+                  <div class="ex-foot">
+                    {recs.length > EXAMPLES && <a class="link t-small" href={url(`news/?cat=${a.id}`)}>この活動の記録をすべて見る<Icon name="arrow-up-right" /></a>}
+                    {where.length > 0 && (
+                      <p class="t-small muted">対象地域：{where.map((p, i) => <>{i > 0 && '、'}<a class="u" href={url(`impact/#impact-place-${p!.properties.id}`)}>{p!.properties.name}</a></>)}</p>
+                    )}
+                  </div>
                 </div>
-                {where.length > 0 && (
-                  <div>
-                    <dt class="t-small muted">対象地域</dt>
-                    <dd>{where.map((p) => <a class="link" href={url(`impact/#place-${p!.properties.id}`)}>{p!.properties.name}<Icon name="arrow-up-right" /></a>)}</dd>
-                  </div>
-                )}
-                {related.length > 0 && (
-                  <div>
-                    <dt class="t-small muted">関連する記録</dt>
-                    <dd><ul class="points">{related.map((n) => <li><a class="link" href={url(`news/${n.id}/`)}>{n.data.title}</a> <span class="t-small muted t-num">{formatDate(n.data.date, n.data.dateLabel)}</span></li>)}</ul></dd>
-                  </div>
-                )}
-              </dl>
+              )}
             </section>
           );
         })}
@@ -60,21 +60,25 @@ const news = await getNews();
   .toc ul { display: grid; border-left: 1px solid var(--line); }
   .toc a { display: block; padding: 0.5rem 0 0.5rem 1.25rem; margin-left: -1px; border-left: 1px solid transparent; font-size: 0.875rem; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
   .toc a:hover { color: var(--color-ink); border-color: var(--color-ink); }
-  .act { padding-block: 3.5rem; border-top: 1px solid var(--line); display: grid; gap: 1.25rem; }
+  .act { padding-block: 3.5rem; border-top: 1px solid var(--line); display: grid; gap: 1.25rem; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
   .act:first-child { padding-top: 0; border-top: 0; }
   .en { color: var(--accent); font-weight: 500; }
   .act-title { font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem); }
-  .meta { display: grid; margin-top: 0.75rem; }
-  .meta > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
-  .meta dd { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-  .points { display: grid; gap: 0.375rem; }
-  .points li { padding-left: 1rem; position: relative; }
-  .points li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 0.375rem; height: 1px; background: currentColor; opacity: 0.5; }
+  .examples { margin-top: 0.75rem; border-top: 1px solid var(--line); }
+  .ex-h { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem 0.5rem; font-weight: 600; }
+  .ex-list { display: grid; }
+  .ex { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding-block: 0.75rem; border-top: 1px solid var(--line); align-items: baseline; }
+  .ex-title { font-weight: 500; line-height: 1.55; transition: color 0.2s; }
+  .ex:hover .ex-title { color: var(--accent); }
+  .when { padding-top: 0.1em; }
+  .ex-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .u { text-decoration: underline; text-underline-offset: 0.2em; }
+  .u:hover { color: var(--accent); }
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
     .toc { position: static; }
     .toc ul { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; }
     .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 0.375rem 0.875rem; margin: 0; }
-    .meta > div { grid-template-columns: 1fr; gap: 0.25rem; }
+    .ex { grid-template-columns: 1fr; gap: 0.125rem; }
   }
 </style>

@@ -4,24 +4,49 @@ import { z } from 'astro/zod';
 
 const link = z.object({ label: z.string(), href: z.string(), internal: z.boolean().optional() });
 
-// News: one Markdown file per report in src/content/news/
+// One source article (Medium post, university news, …). The URL is the identity used for
+// de-duplication — the same article must not be attached to two activity records.
+const source = z.object({
+  title: z.string(),
+  url: z.url(),
+  publishedAt: z.coerce.date().optional(), // article publication date (≠ activity date)
+  publisher: z.string().default('古橋研究室 Medium'),
+  // "roundup" = an article that covers several events (year-end timeline, university news).
+  // Only roundups may be attached to more than one record.
+  scope: z.enum(['event', 'roundup']).default('event'),
+});
+
+// Activity records: one Markdown file per activity/event in src/content/news/.
+// Several articles about the same event go into `sources`, never into separate files.
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: z.object({
     title: z.string(),
+    // Activity date. `date` is used for sorting only; show `dateLabel`, which states what is
+    // actually known (e.g. "2025年1月"). Never invent a day that the sources do not give.
     date: z.coerce.date(),
-    // Shown when the exact day is not known (e.g. "2020年").
-    dateLabel: z.string().optional(),
-    category: z.enum(['活動報告', 'マッパソン', '国際交流', '発表', '制作', '翻訳', '教育', 'お知らせ']),
+    dateEnd: z.coerce.date().optional(),
+    datePrecision: z.enum(['day', 'month', 'year']),
+    dateLabel: z.string(),
+    // First id = primary category. Ids come from src/data/activities.json.
+    activities: z.array(z.string()).min(1),
     summary: z.string(),
-    // Related activity ids from src/data/activities.json — the report then also appears on Activities.
-    activities: z.array(z.string()).default([]),
-    // Medium article URL (optional). Add it later without touching any page.
-    medium: z.string().url().optional(),
-    image: z.string().optional(), // file name in src/assets/news/ (optional)
-    draft: z.boolean().default(false),
+    // Place ids from src/data/places.geojson (target areas, venues).
+    places: z.array(z.string()).default([]),
+    // chapter = YouthMappers AGU hosted / took part as a chapter; members = Youth members took
+    // part; lab = Furuhashi Lab activity with AGU members in roles.
+    relation: z.enum(['chapter', 'members', 'lab']),
+    // Only "verified" records are published. "needs-review" stays in the repo for later.
+    status: z.enum(['verified', 'needs-review']).default('verified'),
+    sources: z.array(source).default([]),
     links: z.array(link).default([]),
-    source: z.string(),
+    featured: z.boolean().default(false), // eligible for the Home "latest" list
+    milestone: z.boolean().default(false), // shown in About › 沿革
+    auditId: z.string().optional(), // row in CONTENT_AUDIT.md
+    image: z.string().optional(), // file in src/assets/ (only rights-cleared images; see ASSET_CREDITS.md)
+    imageAlt: z.string().optional(),
+    imageCredit: z.string().optional(),
+    draft: z.boolean().default(false),
   }),
 });
 
@@ -32,8 +57,6 @@ const activities = defineCollection({
     title: z.string(),
     titleEn: z.string(),
     summary: z.string(),
-    points: z.array(z.string()),
-    places: z.array(z.string()),
     home: z.boolean(),
   }),
 });

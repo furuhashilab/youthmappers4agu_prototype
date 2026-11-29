@@ -4,9 +4,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import members from '../../data/members.json';
-import history from '../../data/history.json';
 import awards from '../../data/awards.json';
 import { site, external } from '../../data/site';
+import { base } from '../../lib/places';
+import { getNews } from '../../lib/content';
 import { url } from '../../lib/url';
 import groupPhoto from '../../assets/photos/groupphoto-2019.jpg';
 
@@ -14,24 +15,36 @@ const current = members.years.find((y) => y.current);
 const past = members.years.filter((y) => !y.current);
 type Award = { year: string; title: string; organizer?: string; href?: string };
 const awardItems = awards.items as Award[];
+// 沿革 = activity records flagged `milestone`, oldest first (one source of truth with News).
+const milestones = (await getNews()).filter((n) => n.data.milestone).reverse();
+const latest = (await getNews())[0];
 ---
-<BaseLayout title="About" description="YouthMappers AGU の概要、活動理念、設立の経緯、沿革、メンバー。">
+<BaseLayout title="About" description="YouthMappers AGU の概要、活動の現状、理念、設立の経緯と沿革、メンバー、受賞歴。">
   <PageHero title="About" titleJa="団体について" lede="地図で社会の課題に向き合う、青山学院大学の学生コミュニティです。" />
 
   <section class="section-tight theme-light" aria-labelledby="overview">
     <div class="wrap two">
-      <div>
-        <h2 id="overview" class="t-h2">団体概要</h2>
-      </div>
+      <h2 id="overview" class="t-h2">団体概要</h2>
       <div class="prose">
         <p class="t-lede">YouthMappers は、世界中の若いマッパーで構成された国際団体です。大学単位でチームをつくり、マッピングによる国際協力活動とその普及に取り組んでいます。</p>
         <p>マッパソンと呼ばれる共同マッピングのイベントなどを通じて、国を越えて複数のチームが協力することもできます。私たち YouthMappers AGU は、日本の青山学院大学支部として {site.founded} から活動しています。</p>
         <dl class="facts">
           <div><dt class="t-small muted">名称</dt><dd>YouthMappers AGU（{site.nameJa}）</dd></div>
           <div><dt class="t-small muted">活動開始</dt><dd>{site.founded}</dd></div>
-          <div><dt class="t-small muted">拠点</dt><dd>青山学院大学</dd></div>
+          <div><dt class="t-small muted">活動拠点</dt><dd>{base.properties.name}<span class="muted t-small">（{base.properties.region}）</span></dd></div>
           <div><dt class="t-small muted">所属ネットワーク</dt><dd><a class="link" href={external.youthmappers} rel="noopener">YouthMappers<Icon name="arrow-up-right" /></a></dd></div>
         </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight theme-mist" aria-labelledby="now">
+    <div class="wrap two">
+      <h2 id="now" class="t-h2">いまの活動</h2>
+      <div class="prose">
+        <p class="t-lede">相模原キャンパスを拠点に、古橋研究室のゼミ生を中心とするメンバーが活動しています。</p>
+        <p>2023年からは、トルコ・シリア地震や与論島を対象にした自主企画のマッパソンを開いています。International Humanitarian Mapathon には2024年から毎年参加し、セブ島やタイ南部の災害にはクライシスマッピングで対応しました。最近は、街を歩いて地図を更新するマッピングパーティーも、学生が企画して開いています。</p>
+        <p class="t-small muted">最新の記録：<a class="link" href={url(`news/${latest.id}/`)}>{latest.data.title}</a>（{latest.data.dateLabel}）</p>
       </div>
     </div>
   </section>
@@ -59,11 +72,11 @@ const awardItems = awards.items as Award[];
     <div class="wrap two">
       <div>
         <h2 id="history" class="t-h2">設立経緯と沿革</h2>
-        <p class="muted lead-side">{site.founded}、YouthMappers の日本の大学支部として活動を始めました。</p>
+        <p class="muted lead-side">{site.founded}、YouthMappers の日本の大学支部として活動を始めました。主な出来事を抜き出しています。すべての記録は News にあります。</p>
       </div>
       <ol class="timeline rule-list">
-        {history.items.map((h) => (
-          <li><span class="t-small t-num when">{h.date}</span><span>{h.title}</span></li>
+        {milestones.map((n) => (
+          <li><span class="t-small t-num when">{n.data.dateLabel}</span><a class="tl-link" href={url(`news/${n.id}/`)}>{n.data.title}</a></li>
         ))}
       </ol>
     </div>
@@ -77,7 +90,7 @@ const awardItems = awards.items as Award[];
         {current ? (
           <ul class="people">{current.members.map((m) => <li><span class="pname">{m.name}</span><span class="t-small muted">{m.affiliation}</span></li>)}</ul>
         ) : (
-          <p class="empty muted">今年度のメンバー情報は更新の準備中です。</p>
+          <p class="empty muted">今年度のメンバー情報は、本人の掲載許可を確認してから掲載します。</p>
         )}
         {past.map((y) => (
           <>
@@ -94,7 +107,7 @@ const awardItems = awards.items as Award[];
       <h2 id="awards" class="t-h2">受賞歴</h2>
       <div>
         {awardItems.length ? (
-          <ul class="rule-list timeline">{awardItems.map((a) => <li><span class="t-small t-num when">{a.year}</span><span>{a.href ? <a class="link" href={a.href}>{a.title}</a> : a.title}{a.organizer && <span class="muted">（{a.organizer}）</span>}</span></li>)}</ul>
+          <ul class="rule-list timeline">{awardItems.map((a) => <li><span class="t-small t-num when">{a.year}</span><span>{a.href ? <a class="tl-link" href={a.href} rel="noopener">{a.title}</a> : a.title}{a.organizer && <span class="muted t-small org">{a.organizer}</span>}</span></li>)}</ul>
         ) : (
           <p class="empty muted">掲載できる受賞記録を確認しています。</p>
         )}
@@ -110,12 +123,14 @@ const awardItems = awards.items as Award[];
   .facts > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 0.875rem; border-top: 1px solid var(--line); }
   .facts > div:last-child { border-bottom: 1px solid var(--line); }
   .facts dd { font-weight: 500; }
-  .photo { padding-bottom: 1rem; }
+  .photo { padding-block: 1rem; }
   .photo :global(img) { width: 100%; height: auto; max-height: 44rem; object-fit: cover; border-radius: 16px; }
   .photo figcaption { margin-top: 0.75rem; }
   .lead-side { margin-top: 1.25rem; max-width: 24em; }
-  .timeline > li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 1.125rem; }
+  .timeline > li { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding-block: 1rem; }
   .when { color: var(--muted); padding-top: 0.15em; }
+  .tl-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .org { display: block; margin-top: 0.125rem; }
   .sub { margin-bottom: 1rem; }
   .sub:not(:first-child) { margin-top: 2.75rem; }
   .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); border-top: 1px solid var(--line); }

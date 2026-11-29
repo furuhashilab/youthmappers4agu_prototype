@@ -1,5 +1,6 @@
 ---
 import { nav, site, social, external } from '../data/site';
+import { base } from '../lib/places';
 import { url } from '../lib/url';
 const year = new Date().getFullYear();
 ---
@@ -8,7 +9,7 @@ const year = new Date().getFullYear();
     <div class="top">
       <div class="id">
         <img src={url('logos/agu-logo-2019.png')} alt="YouthMappers AGU, Japan ロゴ" width="200" height="98" class="logo" loading="lazy" />
-        <p class="t-small muted">{site.nameJa}<br />青山学院大学を拠点に {site.founded} から活動しています。</p>
+        <p class="t-small muted">{site.nameJa}<br />{base.properties.name}を拠点に {site.founded} から活動しています。</p>
       </div>
       <nav aria-label="サイト内リンク" class="col">
         <h2 class="col-h">Site</h2>
@@ -21,6 +22,7 @@ const year = new Date().getFullYear();
         <h2 class="col-h">Follow</h2>
         <ul>
           {social.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}
+          <li><a href={external.repo} rel="noopener">GitHub</a></li>
         </ul>
       </div>
       <div class="col">
@@ -36,14 +38,15 @@ const year = new Date().getFullYear();
     </div>
     <div class="legal t-small muted">
       <p>
-        このサイトはリニューアルのプロトタイプです。現在の公式サイトは
-        <a class="u" href={external.currentSite}>こちら</a>。
-        掲載内容は 2026年11月時点で公開資料から確認できたものです。
+        このサイトはリニューアルのプロトタイプです。現在の公式サイトは<a class="u" href={external.currentSite}>こちら</a>。
+        掲載内容は、2026年11月29日時点で公開資料から確認できたものです。
       </p>
       <p>
-        © {year} YouthMappers AGU. 資料・写真は <a class="u" href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license noopener">CC BY 4.0</a>
-        （元リポジトリの LICENSE.md）に従います。地図データ：Natural Earth（パブリックドメイン）。
-        YouthMappers のロゴは YouthMappers のロゴ利用規定に従って使用しています。
+        © {year} YouthMappers AGU。文章と団体の資料は CC BY 4.0、2022年の3D モデルは CC BY 4.0 / ODbL 1.0。
+        YouthMappers のロゴは YouthMappers のロゴ利用規定に従っています。
+        地図データ：Natural Earth（パブリックドメイン）、一部の地点の座標は © OpenStreetMap contributors（ODbL）。地図表示：MapLibre GL JS（BSD-3-Clause）。
+        素材ごとの条件は <a class="u" href={`${external.prototypeRepo}/blob/main/ASSET_CREDITS.md`} rel="noopener">ASSET_CREDITS.md</a>、
+        サイトのソースコードは <a class="u" href={external.prototypeRepo} rel="noopener">GitHub</a> を参照してください（コードのライセンスは未定）。
       </p>
     </div>
   </div>

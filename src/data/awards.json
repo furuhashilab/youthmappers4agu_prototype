@@ -1,4 +1,21 @@
 {
-  "_note": "Awards and recognitions. Add one object per award: { \"year\": \"2026\", \"title\": \"…\", \"organizer\": \"…\", \"href\": \"https://…\" (optional), \"source\": \"where this was confirmed\" }. An empty list shows a short note on About.",
-  "items": []
+  "_note": "Awards and recognitions. One object per award. Only add items confirmed by a public primary source (`source`).",
+  "items": [
+    {
+      "year": "2024",
+      "date": "2024-03-11",
+      "title": "Open Mapping Women Awards 2024「YouthMappers of the Year」賞",
+      "organizer": "Humanitarian OpenStreetMap Team / Open Mapping Hub",
+      "href": "https://www.aoyama.ac.jp/faculty112/2024/news_20240531",
+      "source": "青山学院大学 地球社会共生学部ニュース（2024-05-31）"
+    },
+    {
+      "year": "2022",
+      "date": "2022-12-07",
+      "title": "国連 OSS4SDG ハッカソン ファイナリスト（49チーム中の上位8チーム）",
+      "organizer": "United Nations",
+      "href": "https://medium.com/furuhashilab/top-8-teams-of-oss4sdg-e190b5cef86e",
+      "source": "古橋研究室 Medium（2022-12-19）"
+    }
+  ]
 }

@@ -1,0 +1,6 @@
+---
+// Emits the shared world land path once per page. Flat maps reference it with
+// <use href="#world-land" />. Include before the first map on pages that draw flat maps.
+import { worldLand } from '../lib/globe-svg';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="world-land" d={worldLand()} /></defs></svg>

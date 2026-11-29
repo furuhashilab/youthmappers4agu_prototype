@@ -1,35 +1,43 @@
 ---
-// Three entry points. Join / partnership go through the official SNS accounts in src/data/site.ts.
+// Entry points by audience. Contact status is shown honestly: no inbox has been confirmed yet
+// (REVIEW_RESPONSE.md ID02). When `email` or `inboxConfirmed` is set in src/data/site.ts,
+// the wording below switches automatically.
 import { social, email, external } from '../data/site';
+import { url } from '../lib/url';
 import Icon from './Icon.astro';
 interface Props { headingLevel?: 'h3' | 'h2' }
 const { headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
-const contacts = social.filter((s) => s.contact);
+const confirmed = social.filter((s) => s.inboxConfirmed);
 ---
 <div class="paths">
   <section class="path">
-    <H class="t-h3">参加したい学生の方へ</H>
-    <p class="muted">YouthMappers の仕組みと参加の流れは、メンバーが翻訳した資料で読めます。青山学院大学の学生の方は、公式 SNS のメッセージでご連絡ください。</p>
+    <H class="t-h3">青山学院大学の学生の方へ</H>
+    <p class="muted">YouthMappers AGU は、地球社会共生学部 古橋研究室のゼミ生を中心に活動しています。学生個人の参加方法は、現在あらためて確認しています。</p>
     <ul class="links">
-      <li><a class="link" href="https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Whowto.md" rel="noopener">参加方法を読む（和訳）<Icon name="arrow-up-right" /></a></li>
-      {contacts.slice(0, 2).map((s) => <li><a class="link" href={s.href} rel="noopener">{s.label} {s.handle}<Icon name="arrow-up-right" /></a></li>)}
+      <li><a class="link" href={url('news/')}>いまの活動を見る<Icon name="arrow-up-right" /></a></li>
+      <li><a class="link" href={url('contact/#sns')}>公開しているアカウント<Icon name="arrow-up-right" /></a></li>
+    </ul>
+  </section>
+  <section class="path">
+    <H class="t-h3">YouthMappers の支部をつくりたい方へ</H>
+    <p class="muted">ほかの大学で新しく支部を立ち上げる手順は、YouthMappers 本部の案内に従います。メンバーが訳した日本語版も読めます。</p>
+    <ul class="links">
+      <li><a class="link" href="https://github.com/furuhashilab/youthmappers4agu/blob/master/docs/Whowto.md" rel="noopener">支部への参加方法（和訳）<Icon name="arrow-up-right" /></a></li>
+      <li><a class="link" href={external.youthmappers} rel="noopener">YouthMappers 本部<Icon name="arrow-up-right" /></a></li>
     </ul>
   </section>
   <section class="path">
     <H class="t-h3">連携をご検討の団体の方へ</H>
-    <p class="muted">大学・研究機関・NPO・企業・行政の方からのご相談は、公式 SNS のメッセージで受け付けています。</p>
+    {email || confirmed.length ? (
+      <p class="muted">大学・研究機関・NPO・企業・行政の方からのご相談は、下記で受け付けています。</p>
+    ) : (
+      <p class="muted">正式な問い合わせ窓口は準備中です。これまでに公開しているアカウントはありますが、現在の受付状況は確認できていません。</p>
+    )}
     <ul class="links">
       {email && <li><a class="link" href={`mailto:${email}`}>{email}<Icon name="arrow-up-right" /></a></li>}
-      {contacts.map((s) => <li><a class="link" href={s.href} rel="noopener">{s.label} {s.handle}<Icon name="arrow-up-right" /></a></li>)}
-    </ul>
-  </section>
-  <section class="path">
-    <H class="t-h3">活動を追う</H>
-    <p class="muted">活動報告は古橋研究室の Medium にも掲載しています。資料と制作物は GitHub で公開しています。</p>
-    <ul class="links">
-      <li><a class="link" href={external.medium} rel="noopener">Medium<Icon name="arrow-up-right" /></a></li>
-      <li><a class="link" href={external.repo} rel="noopener">GitHub<Icon name="arrow-up-right" /></a></li>
+      {confirmed.map((s) => <li><a class="link" href={s.href} rel="noopener">{s.label} {s.handle}<Icon name="arrow-up-right" /></a></li>)}
+      <li><a class="link" href={url('contact/')}>連絡方法の現状<Icon name="arrow-up-right" /></a></li>
     </ul>
   </section>
 </div>

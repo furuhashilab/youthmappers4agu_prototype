@@ -6,7 +6,10 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import ImpactMap from '../../components/ImpactMap.astro';
 import Icon from '../../components/Icon.astro';
+import WorldDefs from '../../components/WorldDefs.astro';
 import { url, isExternal } from '../../lib/url';
+import { getNews } from '../../lib/content';
+import { places } from '../../lib/places';
 
 // Images referenced by `image` in src/data/works.json are looked up here by file name.
 const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/{photos,works}/*.{jpg,webp,png}', { eager: true });
@@ -16,14 +19,35 @@ const works = await getCollection('works');
 const featured = works.find((w) => w.id === 'sotm2020')!;
 const rest = works.filter((w) => w.id !== 'sotm2020');
 const posterImg = imageFor(featured.data.image)!;
+
+// HOT Tasking Manager projects mentioned in activity records (derived, not maintained twice).
+const news = await getNews();
+const projects = news.flatMap((n) => n.data.links.filter((l) => /tasks\.hotosm\.org\/projects\/\d+/.test(l.href)).map((l) => ({ ...l, record: n, no: l.href.match(/projects\/(\d+)/)![1] })));
+const count = (k: string) => places.filter((p) => p.properties.kind === k).length;
 ---
-<BaseLayout title="Impact" description="活動地域のマップと、ポスター・3D モデル・マニュアル・翻訳などの成果物。">
-  <PageHero title="Impact" titleJa="成果" lede="私たちの活動が生み出した地図、資料、制作物です。" />
+<BaseLayout title="Impact" description="活動地域のマップ、参加した HOT Tasking Manager プロジェクト、ポスター・3D モデル・マニュアル・翻訳などの成果物。">
+ <WorldDefs />
+  <PageHero title="Impact" titleJa="成果" lede="私たちの活動が生み出した地図、資料、制作物です。地図の地点と活動記録は互いにリンクしています。" />
 
   <section class="section-tight theme-dark" aria-labelledby="map-h">
     <div class="wrap">
-      <SectionHead id="map-h" title="活動地域" align="split" lede="オレンジのピンが活動拠点、緑の国がマッピングの対象地域です。対象地域は国単位で表示しており、実際の作業範囲そのものではありません。公開資料で確認できた地域だけを掲載しています。" />
-      <ImpactMap />
+      <SectionHead id="map-h" title="活動地域" align="split" lede={`活動拠点（オレンジ）、マッピングの対象地域（緑・${count('area')}か所）、イベント開催地（白・${count('venue')}か所）を区別しています。オンラインのマッパソンでは、参加者がいる場所と実際にマッピングした地域は別です。点は代表地点で、作業範囲そのものではありません。`} />
+      <ImpactMap id="impact" />
+    </div>
+  </section>
+
+  <section class="section-tight theme-mist" aria-labelledby="tm-h">
+    <div class="wrap">
+      <SectionHead id="tm-h" title="参加した HOT Tasking Manager プロジェクト" lede="活動記録に書かれているプロジェクトです。リンク先で、実際のタスク範囲と進捗を確認できます。" />
+      <ul class="tm rule-list">
+        {projects.map((p) => (
+          <li class="tm-row">
+            <span class="t-num tm-no">#{p.no}</span>
+            <a class="tm-name" href={p.href} rel="noopener">{p.label.replace(/^#\d+\s*/, '')}<Icon name="arrow-up-right" /></a>
+            <a class="t-small muted tm-rec" href={url(`news/${p.record.id}/`)}>{p.record.data.dateLabel} · {p.record.data.title}</a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -94,5 +118,11 @@ const posterImg = imageFor(featured.data.image)!;
   .sum { font-size: 0.9375rem; line-height: 1.75; }
   .wlinks { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; margin-top: 0.25rem; }
   .note { margin-top: 2rem; }
-  @media (max-width: 860px) { .feature, .grid { grid-template-columns: 1fr; } }
+  .tm-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding-block: 1rem; }
+  .tm-no { font-weight: 600; color: var(--accent); }
+  .tm-name { display: inline-flex; gap: 0.25rem; align-items: center; font-weight: 500; }
+  .tm-name:hover { color: var(--accent); }
+  .tm-name :global(svg) { width: 0.875rem; height: 0.875rem; flex: none; }
+  .tm-rec:hover { color: var(--color-ink); text-decoration: underline; }
+  @media (max-width: 860px) { .feature, .grid { grid-template-columns: 1fr; } .tm-row { grid-template-columns: 4.5rem 1fr; } .tm-rec { grid-column: 2; } }
 </style>

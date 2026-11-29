@@ -1,5 +1,4 @@
 ---
-import { getNews } from '../lib/content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
@@ -9,75 +8,117 @@ import NewsList from '../components/NewsList.astro';
 import ResourceList from '../components/ResourceList.astro';
 import ContactPaths from '../components/ContactPaths.astro';
 import Icon from '../components/Icon.astro';
-import { site, external } from '../data/site';
+import WorldDefs from '../components/WorldDefs.astro';
+import { site } from '../data/site';
+import awards from '../data/awards.json';
+import { getNews } from '../lib/content';
+import { base, places } from '../lib/places';
 import { url } from '../lib/url';
-import { regionSvg } from '../lib/globe-svg';
+import { closeupSvg, worldSvg } from '../lib/globe-svg';
 import groupPhoto from '../assets/photos/groupphoto-2019.jpg';
-import poster from '../assets/photos/sotm2020-poster.jpg';
-import airpeak from '../assets/works/airpeak.webp';
 
-const news = (await getNews()).slice(0, 3);
-const r = regionSvg(800, 560);
+const news = await getNews();
+const latest = news.filter((n) => n.data.featured).slice(0, 4);
+const byId = (id: string) => news.find((n) => n.id === id);
+
+// Activity tiles reference activity records by id; their text comes from those records.
+const yoron = closeupSvg('yoron', { width: 800, height: 600, spanDeg: 0.6 });
+const yoronRec = byId('2025-01-yoron-mapathon')!;
+const ihm = byId('2026-04-international-humanitarian-mapathon')!;
+const ihmMap = worldSvg(places.filter((p) => ihm.data.places.includes(p.properties.id)));
+const venues = places.filter((p) => p.properties.kind === 'venue');
+const venueMap = worldSvg(venues);
+const party = byId('2026-11-fuchinobe-mapping-party')!;
+const latestAward = awards.items[0];
 ---
 <BaseLayout overlayHeader>
+  <WorldDefs />
   <Hero />
 
+  <!-- Latest -->
+  <section class="section theme-light" aria-labelledby="news-h">
+    <div class="wrap">
+      <SectionHead id="news-h" title="What's new." align="split" lede="いま取り組んでいること。最近の活動を、日付の新しい順に紹介します。" />
+      <NewsList items={latest} compact />
+      <p class="more"><a class="link" href={url('news/')}>すべての活動記録（{news.length}件）<Icon name="arrow-up-right" /></a></p>
+    </div>
+  </section>
+
   <!-- About -->
-  <section class="section theme-light" aria-labelledby="about-h">
+  <section class="section theme-mist" aria-labelledby="about-h">
     <div class="wrap about">
       <div class="about-text">
         <SectionHead id="about-h" title="Small actions. Global impact." />
         <p class="t-lede">
-          YouthMappers は、世界の大学でつくられた学生マッパーの国際ネットワークです。
-          私たち YouthMappers AGU は、その青山学院大学支部として {site.founded} から活動しています。
+          YouthMappers は、世界の大学の学生マッパーがつくる国際ネットワークです。
+          YouthMappers AGU は、その青山学院大学支部として {site.founded} から活動しています。
         </p>
         <p class="muted about-p">
-          役に立つ地図をつくって世の中をよりよくすること、そして地図をつくることの大切さを広めること。
-          オンラインの地図 OpenStreetMap を使えば、東京にいながら世界のどこへでも貢献できます。
+          いまは相模原キャンパスを拠点に、古橋研究室のゼミ生を中心とするメンバーが、災害が起きた地域の地図づくりや、国際的なマッパソンへの参加、自分たちでのマッピングイベントの企画に取り組んでいます。
         </p>
         <dl class="facts">
+          <div><dt class="t-small muted">活動拠点</dt><dd>{base.properties.name}</dd></div>
           <div><dt class="t-small muted">活動開始</dt><dd>{site.founded}</dd></div>
-          <div><dt class="t-small muted">拠点</dt><dd>青山学院大学</dd></div>
-          <div><dt class="t-small muted">ネットワーク</dt><dd><a class="u" href={external.youthmappers} rel="noopener">YouthMappers</a></dd></div>
+          <div><dt class="t-small muted">受賞</dt><dd><a class="u" href={latestAward.href} rel="noopener">Open Mapping Women Awards {latestAward.year}</a></dd></div>
         </dl>
         <a class="link" href={url('about/')}>団体について<Icon name="arrow-up-right" /></a>
       </div>
       <figure class="about-photo">
         <Image src={groupPhoto} alt="ドローンを手にポーズをとる YouthMappers AGU のメンバー9人。高層階の窓際で撮影。" widths={[480, 800, 1280]} sizes="(max-width: 860px) 100vw, 50vw" loading="lazy" />
-        <figcaption class="t-small muted">2019年の集合写真</figcaption>
+        <figcaption class="t-small muted">2019年の集合写真（最近の写真は掲載許可を確認中です）</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- Activities -->
-  <section class="section theme-mist" aria-labelledby="act-h">
+  <section class="section theme-light" aria-labelledby="act-h">
     <div class="wrap">
-      <SectionHead id="act-h" title="Mapping beyond borders." align="split" lede="衛星画像から地図を描き、資料を訳し、学んだことを伝える。教室から世界の現場までを、地図でつなぎます。" />
+      <SectionHead id="act-h" title="Mapping beyond borders." align="split" lede="災害に備える地図、世界の被災地の地図、そして地図をつくる仲間を増やすこと。いま力を入れている活動です。" />
       <div class="bento">
-        <a class="tile tile-map theme-dark" href={url('activities/#humanitarian')}>
-          <svg viewBox={`0 0 ${r.width} ${r.height}`} class="tile-visual" aria-hidden="true">
-            <path d={r.graticule} fill="none" stroke="rgba(255,255,255,0.06)" />
-            <path d={r.land} fill="#17191e" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" />
-            {r.active.map((a) => <path d={a.d} fill="rgba(60,196,143,0.3)" stroke="#3cc48f" stroke-width="1.4" />)}
-            {r.labels.map((l) => <g><circle cx={l.x} cy={l.y} r="5" fill="#3cc48f" stroke="#08090b" stroke-width="1.5" /><text x={l.x + 12} y={l.y + 5} fill="#f5f5f7" font-size="17" font-weight="500">{l.name}</text></g>)}
+        <a class="tile tile-a theme-dark" href={url(`news/${yoronRec.id}/`)}>
+          <svg viewBox={`0 0 ${yoron.width} ${yoron.height}`} class="tile-visual" aria-hidden="true">
+            <rect width={yoron.width} height={yoron.height} fill="#0b0d10" />
+            <path d={yoron.land} fill="#2a2f38" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+            <circle cx={yoron.x} cy={yoron.y} r="70" fill="none" stroke="#3cc48f" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="3 5" />
+            <text x={yoron.x + 86} y={yoron.y + 2} fill="#f5f5f7" font-size="22" font-weight="600">Yoron Island</text>
+            <text x={yoron.x + 86} y={yoron.y + 30} fill="#86868b" font-size="16">HOT Tasking Manager #19113</text>
           </svg>
           <div class="tile-text">
-            <h3 class="t-h3">Humanitarian Mapping</h3>
-            <p class="muted">国境なき医師団とのマッパソンで、中央アフリカ共和国の建物を地図に描き込みました。</p>
+            <p class="kicker t-small">Disaster Response · 2025</p>
+            <h3 class="t-h3">与論島の地図を、次の災害に備えて。</h3>
+            <p class="muted">2024年11月の豪雨を受けて、与論島のマッパソンを初めて主催しました。その後、国際マッパソンで島の農地もマッピングしました。</p>
           </div>
         </a>
-        <a class="tile tile-poster" href={url('activities/#exchange')}>
-          <div class="tile-img poster-crop"><Image src={poster} alt="" widths={[400, 800]} sizes="(max-width: 860px) 100vw, 33vw" loading="lazy" /></div>
+        <a class="tile tile-b theme-dark" href={url(`news/${ihm.id}/`)}>
+          <svg viewBox={`0 0 ${ihmMap.width} ${ihmMap.height}`} class="tile-visual" aria-hidden="true">
+            <use href="#world-land" fill="#1f232a" stroke="rgba(255,255,255,0.1)" stroke-width="0.7" />
+            <path d={ihmMap.active} fill="rgba(60,196,143,0.26)" />
+            {ihmMap.dots.map((d) => <circle cx={d.x} cy={d.y} r="7" fill="#3cc48f" stroke="#08090b" stroke-width="1.5" />)}
+          </svg>
           <div class="tile-text">
-            <h3 class="t-h3">Global Exchange</h3>
-            <p class="muted">State of the Map 2020 で、1年間の活動をポスターで報告しました。</p>
+            <p class="kicker t-small">Humanitarian Mapathon · 2025–2026</p>
+            <h3 class="t-h3">陸前高田からフリータウンまで</h3>
+            <p class="muted">International Humanitarian Mapathon 2026 では、新3年生にマッピングを教えながら4つのプロジェクトに取り組みました。</p>
           </div>
         </a>
-        <a class="tile tile-model theme-dark" href={url('activities/#education')}>
-          <div class="tile-img model"><Image src={airpeak} alt="" widths={[400, 800]} sizes="(max-width: 860px) 100vw, 33vw" loading="lazy" /></div>
+        <a class="tile tile-c" href={url('activities/#exchange')}>
+          <svg viewBox={`0 0 ${venueMap.width} ${venueMap.height}`} class="tile-visual light" aria-hidden="true">
+            <use href="#world-land" fill="#e6e6ea" stroke="#fff" stroke-width="0.8" />
+            {venueMap.arcs.map((d) => <path d={d} fill="none" stroke="#007a53" stroke-opacity="0.5" stroke-width="1.8" />)}
+            {venueMap.dots.map((d) => <circle cx={d.x} cy={d.y} r="6.5" fill="#fff" stroke="#08090b" stroke-width="1.6" />)}
+            <circle cx={venueMap.base.x} cy={venueMap.base.y} r="8" fill="#f26b2a" stroke="#fff" stroke-width="1.5" />
+          </svg>
           <div class="tile-text">
-            <h3 class="t-h3">Education &amp; Open Projects</h3>
-            <p class="muted">Instagram Live での講習、技術マニュアル、3D モデル。つくったものは公開しています。</p>
+            <p class="kicker t-small">Global Exchange</p>
+            <h3 class="t-h3">マニラ、バンコク、大阪で発表</h3>
+            <p class="muted">State of the Map などの国際会議で、AGU の取り組みを世界のマッパーに紹介しています。</p>
+          </div>
+        </a>
+        <a class="tile tile-d theme-dark" href={url(`news/${party.id}/`)}>
+          <div class="tile-text row">
+            <p class="kicker t-small">Education · {party.data.dateLabel}</p>
+            <h3 class="t-h3">キャンパスの最寄り駅を、歩いて地図に。</h3>
+            <p class="muted">Youth① の3年生が企画し、淵野辺駅の南口で Every Door を使ったマッピングパーティーを開きました。</p>
           </div>
         </a>
       </div>
@@ -88,18 +129,9 @@ const r = regionSvg(800, 560);
   <!-- Impact -->
   <section class="section theme-dark" aria-labelledby="impact-h">
     <div class="wrap">
-      <SectionHead id="impact-h" title="Our work. Around the world." align="split" lede="東京から、オンラインで世界の地図づくりに参加しています。地図には、公開資料で確認できた地域だけを表示しています。" />
-      <ImpactMap />
-      <p class="more"><a class="link" href={url('impact/')}>成果物を見る<Icon name="arrow-up-right" /></a></p>
-    </div>
-  </section>
-
-  <!-- News -->
-  <section class="section theme-light" aria-labelledby="news-h">
-    <div class="wrap">
-      <SectionHead id="news-h" title="What's new." align="split" lede="活動報告と発表の記録です。2023年以降の報告は、現在整理を進めています。" />
-      <NewsList items={news} />
-      <p class="more"><a class="link" href={url('news/')}>すべての記録<Icon name="arrow-up-right" /></a></p>
+      <SectionHead id="impact-h" title="Our work. Around the world." align="split" lede="相模原からオンラインで、世界の地図づくりに参加しています。公開資料で確認できた地点だけを載せ、オレンジの活動拠点、緑のマッピング対象地域、白いイベント開催地を区別しています。" />
+      <ImpactMap id="home-map" />
+      <p class="more"><a class="link" href={url('impact/')}>成果物と地域の一覧<Icon name="arrow-up-right" /></a></p>
     </div>
   </section>
 
@@ -107,7 +139,7 @@ const r = regionSvg(800, 560);
   <section class="section theme-mist" aria-labelledby="res-h">
     <div class="wrap res">
       <div>
-        <SectionHead id="res-h" title="Open knowledge for everyone." lede="YouthMappers の資料を日本語に訳し、誰でも読めるように公開しています。" />
+        <SectionHead id="res-h" title="Open knowledge for everyone." lede="これから YouthMappers に関わる人が最初に読む資料を、日本語に訳して公開しています。" />
         <a class="link" href={url('resources/')}>すべての資料<Icon name="arrow-up-right" /></a>
       </div>
       <ResourceList group="translation" />
@@ -117,45 +149,46 @@ const r = regionSvg(800, 560);
   <!-- Contact -->
   <section class="section theme-dark contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <SectionHead id="contact-h" title="Let's map a better world." lede="一緒に地図をつくる仲間と、協働してくださる団体を探しています。" />
+      <SectionHead id="contact-h" title="Let's map a better world." lede="参加したい学生、支部をつくりたい人、連携を考えている団体の方へ。それぞれの入口です。" />
       <ContactPaths />
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .more { margin-top: 2.5rem; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
   .about-text { display: grid; gap: 1.5rem; justify-items: start; }
   .about-text :global(.head) { margin-bottom: 0.5rem; }
   .about-p { max-width: 34em; }
   .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 1.5rem 2.5rem; padding-block: 1.25rem; border-block: 1px solid var(--line); width: 100%; }
-  .facts dd { font-weight: 600; letter-spacing: -0.01em; }
+  .facts dd { font-weight: 600; letter-spacing: -0.01em; line-height: 1.5; }
   .u { text-decoration: underline; text-underline-offset: 0.2em; }
   .about-photo :global(img) { width: 100%; height: auto; border-radius: 16px; aspect-ratio: 5 / 4; object-fit: cover; }
   .about-photo figcaption { margin-top: 0.75rem; }
 
-  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 1rem; }
-  .tile { position: relative; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; transition: transform 0.4s var(--ease); }
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+  .tile { position: relative; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--color-mist); transition: transform 0.4s var(--ease); }
   .tile.theme-dark { background: var(--color-ink); }
   .tile:hover { transform: translateY(-2px); }
   .tile-text { padding: 1.5rem 1.75rem 1.75rem; display: grid; gap: 0.5rem; margin-top: auto; }
-  .tile-text p { font-size: 0.9375rem; line-height: 1.7; max-width: 32em; }
-  .tile-map { grid-column: span 7; grid-row: span 2; }
-  .tile-visual { width: 100%; height: auto; flex: 1; }
-  .tile-poster { grid-column: span 5; }
-  .tile-model { grid-column: span 5; }
-  .tile-img { aspect-ratio: 16 / 8; overflow: hidden; }
-  .tile-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .poster-crop :global(img) { object-position: 50% 0; }
-  .model { background: radial-gradient(60% 70% at 50% 60%, #1a1d22, var(--color-ink)); }
-  .model :global(img) { object-fit: contain; padding: 0.5rem 0 0; }
-  .more { margin-top: 2.5rem; }
+  .tile-text p.muted { font-size: 0.9375rem; line-height: 1.7; max-width: 34em; }
+  .kicker { color: var(--accent); font-weight: 500; }
+  .tile-a { grid-column: span 7; grid-row: span 2; }
+  .tile-b, .tile-c { grid-column: span 5; }
+  .tile-d { grid-column: 1 / -1; }
+  .tile-d .row { grid-template-columns: 16rem minmax(0, 1fr); align-items: baseline; column-gap: 3rem; }
+  .tile-d .row .kicker { grid-row: span 2; }
+  .tile-visual { width: 100%; height: auto; display: block; }
+  .tile-b .tile-visual, .tile-c .tile-visual { padding: 1.25rem 1.25rem 0; }
 
   .res { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem clamp(3rem, 6vw, 6rem); align-items: start; }
 
   @media (max-width: 960px) {
     .about, .res { grid-template-columns: 1fr; }
-    .tile-map, .tile-poster, .tile-model { grid-column: 1 / -1; grid-row: auto; }
+    .tile-a, .tile-b, .tile-c { grid-column: 1 / -1; grid-row: auto; }
+    .tile-d .row { grid-template-columns: 1fr; }
+    .tile-d .row .kicker { grid-row: auto; }
   }
   @media (max-width: 480px) { .facts { grid-template-columns: 1fr 1fr; } }
 </style>
