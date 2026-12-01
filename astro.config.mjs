@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // GitHub Pages project site: https://<owner>.github.io/<repo>/
 // Override with SITE_URL / BASE_PATH when the repo or domain changes.
 const site = process.env.SITE_URL ?? 'https://furuhashilab.github.io';
-const base = process.env.BASE_PATH ?? '/youthmappers4agu_prototype';
+const base = process.env.BASE_PATH ?? '/youthmappersAGUweb';
 
 export default defineConfig({
   site,

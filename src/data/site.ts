@@ -38,9 +38,9 @@ export const external = {
   agu: 'https://www.aoyama.ac.jp/',
   medium: 'https://medium.com/furuhashilab',
   repo: 'https://github.com/furuhashilab/youthmappers4agu', // archive of the old site & documents
-  prototypeRepo: 'https://github.com/furuhashilab/youthmappers4agu_prototype',
+  prototypeRepo: 'https://github.com/furuhashilab/youthmappersAGUweb',
   // Website bug reports / improvement ideas for THIS prototype only — not a general inquiry channel.
-  siteIssues: 'https://github.com/furuhashilab/youthmappers4agu_prototype/issues',
+  siteIssues: 'https://github.com/furuhashilab/youthmappersAGUweb/issues',
   mediumArchive: 'https://furuhashilab.github.io/MediumArchive4furuhashilab/',
   youthmappersJoin: 'https://www.youthmappers.org/',
   currentSite: 'https://furuhashilab.github.io/youthmappers4agu/',

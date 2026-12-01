@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core';
 import { readFile } from 'node:fs/promises';
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:4321/youthmappers4agu_prototype/';
+const BASE = process.env.BASE_URL ?? 'http://localhost:4321/youthmappersAGUweb/';
 const results = [];
 const ok = (name, pass, detail = '') => { results.push({ name, pass, detail }); console.log(`${pass ? '✓' : '✗'} ${name}${detail ? ` — ${detail}` : ''}`); };
 

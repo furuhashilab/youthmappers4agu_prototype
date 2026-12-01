@@ -1,4 +1,4 @@
-// Prefixes the GitHub Pages base path to internal links ("about/" -> "/youthmappers4agu_prototype/about/").
+// Prefixes the GitHub Pages base path to internal links ("about/" -> "/youthmappersAGUweb/about/").
 // External URLs, mailto: and #hash pass through unchanged.
 const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 

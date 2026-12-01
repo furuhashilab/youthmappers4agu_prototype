@@ -3,7 +3,7 @@
 青山学院大学ユースマッパーズ（YouthMappers AGU）のウェブサイトをリニューアルするための、独立したプロトタイプです。
 現在の公式サイト（<https://furuhashilab.github.io/youthmappers4agu/>）とそのリポジトリには、一切手を入れていません。
 
-- 公開先：<https://furuhashilab.github.io/youthmappers4agu_prototype/>（リポジトリ `furuhashilab/youthmappers4agu_prototype`）
+- 公開先：<https://furuhashilab.github.io/youthmappersAGUweb/>（リポジトリ `furuhashilab/youthmappersAGUweb`）
 - 技術：Astro 7（静的出力）／TypeScript／Tailwind CSS 4／MapLibre GL JS 6／Lucide／Markdown・JSON・GeoJSON
 - サーバー処理・データベース・認証・API キー・有料サービスは使っていません。
 
@@ -24,7 +24,7 @@
 ```sh
 nvm use           # または Node 22.22.1 以上を用意する
 npm ci            # 依存関係のインストール
-npm run dev       # 開発サーバー → http://localhost:4321/youthmappers4agu_prototype/
+npm run dev       # 開発サーバー → http://localhost:4321/youthmappersAGUweb/
 npm run build     # dist/ に静的ファイルを出力
 npm run preview   # ビルド結果をサブパス付きで確認
 ```

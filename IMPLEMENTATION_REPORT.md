@@ -1,8 +1,8 @@
 # IMPLEMENTATION_REPORT — YouthMappers AGU Website Renewal Prototype v0.2
 
 作成日：2026年11月29日
-対象：`youthmappers4agu_prototype/`
-- v0.1 は `furuhashilab/youthmappers4agu_prototype` の `9e976b6` で、GitHub Pages に公開済み
+対象：`youthmappersAGUweb/`
+- v0.1 は `furuhashilab/youthmappersAGUweb` の `9e976b6` で、GitHub Pages に公開済み
 - v0.2 はローカルだけの変更で、**コミット・Push・デプロイは未実施**
 
 関連文書：`CONTENT_AUDIT.md`（記事調査）、`ASSET_CREDITS.md`（素材の権利）、`REVIEW_RESPONSE.md`（Codex の指摘への対応）、`PROTOTYPE_REVIEW.md`・`FIX_REQUESTS.md`・`BEFORE_AFTER_COMPARISON.md`（Codex のレビュー原本）
@@ -180,7 +180,7 @@ v0.1 の報告は、この文書の末尾に「付録 A」として残してい�
 # 付録 A：v0.1 の実装報告（初版）
 
 作成日：2026年11月29日
-対象：`youthmappers4agu_prototype/` → [furuhashilab/youthmappers4agu_prototype](https://github.com/furuhashilab/youthmappers4agu_prototype)（承認を得て Push し、その後 GitHub Pages で公開）
+対象：`youthmappersAGUweb/` → [furuhashilab/youthmappersAGUweb](https://github.com/furuhashilab/youthmappersAGUweb)（承認を得て Push し、その後 GitHub Pages で公開）
 参照：`IMPLEMENTATION_SPEC.md`、`WEBSITE_AUDIT.md`
 
 ---
@@ -192,7 +192,7 @@ v0.1 の報告は、この文書の末尾に「付録 A」として残してい�
    - `UNVT-Hackathon-Meetup-2022_YouthMappers_AGU`
    - `YouthMappersAGU_Mapathon`（中身は空のテンプレート）
    - `2026youth2_Join_YouthMappers`（勧誘文面の下書き）
-2. **計画の提示と承認**：実装計画を提示し、公開先リポジトリ名は `youthmappers4agu_prototype` に決まりました。
+2. **計画の提示と承認**：実装計画を提示し、公開先リポジトリ名は `youthmappersAGUweb` に決まりました。
 3. **作業途中の追加指示**：配色、Hero の優先度、地図に載せる範囲、問い合わせ導線、公開の扱いについて指示があり、すべて反映しました（第5節）。
 4. **実装・検証・文書化**
 
@@ -324,7 +324,7 @@ v0.1 の報告は、この文書の末尾に「付録 A」として残してい�
 | テスト | 結果 |
 |---|---|
 | `npm run build` | 成功。HTML 12ページ（7ページ、記事4件、404）と、robots.txt・sitemap・places.geojson を出力 |
-| 内部リンク・アセット（`check:links`） | 614件を確認し、切れはなし。すべてのリンクが `/youthmappers4agu_prototype/` 配下に収まっている |
+| 内部リンク・アセット（`check:links`） | 614件を確認し、切れはなし。すべてのリンクが `/youthmappersAGUweb/` 配下に収まっている |
 | 外部リンク（`check:links -- --external`） | 43件中、確認対象はすべて 2xx／3xx。X・Instagram・Facebook・Medium はボット対策で自動確認ができないため対象外（第8節） |
 | サブパスでの表示（`astro preview`） | 7ページと記事ページ、GeoJSON・画像・PDF の読み込みを確認。下層ページはディレクトリ形式（`/about/index.html`）なので、URL を直接開いても表示される |
 | 画面幅 1440／768／390／320px | どの幅でも横スクロールなし、コンソールエラーなし（Playwright と Chrome で確認） |

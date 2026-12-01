@@ -4,7 +4,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const BASE = (process.env.BASE_PATH ?? '/youthmappers4agu_prototype').replace(/\/$/, '');
+const BASE = (process.env.BASE_PATH ?? '/youthmappersAGUweb').replace(/\/$/, '');
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const external = process.argv.includes('--external');
 
@@ -32,7 +32,7 @@ for await (const file of walk(DIST)) {
 }
 if (external) {
   // Bot-blocked hosts (verified another way, see below) and pages that exist only after the next push.
-  const skip = /(^https:\/\/(www\.)?(x|instagram|facebook)\.com|medium\.com|furuhashilab\.github\.io\/youthmappers4agu_prototype|github\.com\/furuhashilab\/youthmappers4agu_prototype\/blob\/)/;
+  const skip = /(^https:\/\/(www\.)?(x|instagram|facebook)\.com|medium\.com|furuhashilab\.github\.io\/youthmappersAGUweb|github\.com\/furuhashilab\/youthmappersAGUweb\/blob\/)/;
   const skipped = [];
   for (const [url, page] of ext) {
     if (skip.test(url)) { skipped.push(url); continue; }

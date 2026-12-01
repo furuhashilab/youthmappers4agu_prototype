@@ -1,10 +1,10 @@
 // Captures review/Medium screenshots into ./screenshots using the locally installed Chrome.
 // 1) npm run build && npm run preview   2) npm run screenshots
-// Optional: BASE_URL=http://localhost:4321/youthmappers4agu_prototype/ npm run screenshots
+// Optional: BASE_URL=http://localhost:4321/youthmappersAGUweb/ npm run screenshots
 import { chromium } from 'playwright-core';
 import { mkdir } from 'node:fs/promises';
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:4321/youthmappers4agu_prototype/';
+const BASE = process.env.BASE_URL ?? 'http://localhost:4321/youthmappersAGUweb/';
 const OUT = new URL('../screenshots/', import.meta.url);
 await mkdir(OUT, { recursive: true });
 

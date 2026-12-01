@@ -5,7 +5,7 @@
 **74/100、Conditional Go。** 7ページを4画面幅で直接開けた。集合写真、活動の対象国、発表ポスター、制作モデルを同じサイトで辿れることが最大の改善である。公開資料で確認された団体の存在と、地図に置いたピンの精度には差がある。問い合わせ先にも同じ問題があり、過去に掲載されたSNSが今も相談を受け付けるかは確定していない。この2点を解消して独立した試作サイトとして公開する判断が妥当である。
 
 ## 2. 調査範囲・環境
-作業フォルダ外の ~/Youthmappers/youthmappers4agu_prototype を特定。mainの9e976b66049ddbe5ef529dd07073d1a697dc13e5をgit archiveで一時展開した。開始時の作業ツリーはクリーン。仕様書・報告・CLAUDE.md・README・LICENSE・screenshots一式・旧監査を特定。旧版評価には作業フォルダの詳細版監査を使用。報告書の自己申告を採点値に使用していない。
+作業フォルダ外の ~/Youthmappers/youthmappersAGUweb を特定。mainの9e976b66049ddbe5ef529dd07073d1a697dc13e5をgit archiveで一時展開した。開始時の作業ツリーはクリーン。仕様書・報告・CLAUDE.md・README・LICENSE・screenshots一式・旧監査を特定。旧版評価には作業フォルダの詳細版監査を使用。報告書の自己申告を採点値に使用していない。
 
 macOS、Node 22.19.0、npm 10.9.3。隔離コピーで npm ci --offline --no-audit（246パッケージ）、npm run build（12ページ、2.66秒）、npm run check:links（614件、内部参照エラーなし）、npm run preview。npm run checkは未定義。ビルド時間は初期表示速度を表さない。
 
