@@ -6,7 +6,7 @@
 
 | 区分 | 対象 | 条件 | 根拠 |
 |---|---|---|---|
-| ソースコード | `src/`、`scripts/`、設定ファイル | **未定**（研究室で決める） | — |
+| ソースコード | `src/`、`scripts/`、設定ファイル | CC BY 4.0（サイト全体と同じ。`LICENSE.md`） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | 団体のコンテンツ | サイトの文章、翻訳資料、団体の制作物 | CC BY 4.0（元リポジトリの `LICENSE.md` を継承） | [furuhashilab/youthmappers4agu](https://github.com/furuhashilab/youthmappers4agu) |
 | 活動記録の出典 | 古橋研究室 Medium の記事 | 各記事の著作権は原著者に帰属し、アーカイブ全体は「原則 CC BY 4.0」。サイトでは**要約とリンクだけ**を載せ、本文や画像は転載していない | [CONTENT_LICENSE.md](https://github.com/furuhashilab/MediumArchive4furuhashilab/blob/main/CONTENT_LICENSE.md) |
 | 地図データ | 国の境界・海岸線 | パブリックドメイン | Natural Earth（world-atlas 2.0.2 経由、ISC） |
@@ -54,6 +54,6 @@ v0.2 で Noto Sans JP の同梱をやめ、日本語は端末のフォントを�
 - 地図データ（Natural Earth）
 - 地図表示（MapLibre）
 - この文書へのリンク
-- コードのライセンスが未定であること
+- サイト全体（文章・デザイン・コード）が CC BY 4.0 であること（ライセンス本文へのリンクつき）
 
 Impact の地図の右下には「Natural Earth」の帰属表示があります。

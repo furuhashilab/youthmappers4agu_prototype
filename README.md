@@ -146,8 +146,8 @@ npm run medium:candidates ../MediumArchive -- --since 2026-11-01
 
 詳しくは [ASSET_CREDITS.md](ASSET_CREDITS.md) を参照してください。
 
-- 文章・団体の資料：CC BY 4.0（[LICENSE.md](LICENSE.md)）
+- このウェブサイト全体（文章・団体の資料・デザイン・ソースコード）：CC BY 4.0（[LICENSE.md](LICENSE.md)）
 - 3D モデル：CC BY 4.0 / ODbL 1.0
 - 地図データ：Natural Earth（パブリックドメイン）。地点の座標の一部は © OpenStreetMap contributors（ODbL）
 - YouthMappers のロゴ：YouthMappers のロゴ利用規定に従う
-- ソースコード：**未定（TODO）**
+- 第三者の素材（ロゴ・地図データ・ライブラリ・要確認の画像）は CC BY 4.0 の対象外で、それぞれの条件に従う

@@ -2,6 +2,7 @@
   "name": "youthmappers4agu-prototype",
   "version": "0.2.0",
   "private": true,
+  "license": "CC-BY-4.0",
   "type": "module",
   "description": "YouthMappers AGU website renewal \u2014 prototype v0.1",
   "scripts": {
